@@ -365,3 +365,12 @@ without independent evidence.
 
 Public positioning: "I am developing practical skills in AI automation and
 harness engineering: context design, tool use, validation and safe integration."
+
+---
+
+## Technical speaking & talks
+
+Javier also delivers practical technical talks with live demos:
+
+- **Cultura DevOps** (14 December 2026 · Higher Vocational Training, DAM & IT Systems / ASIR · 2 hours · delivered in Spanish): DevOps culture and CALMS, CI vs Continuous Delivery vs Continuous Deployment, containers/Kubernetes/IaC, CI/CD pipelines (Harbor, SonarQube Quality Gate, Helm), DevSecOps/blameless culture, Agile/Scrum and a live 7-stage Python pipeline demo (`Mini-CI · Stage View`).
+- **Agentes de IA y Harness Engineering** (14 December 2026 · Higher Vocational Training, DAM & IT Systems / ASIR · 2 hours · delivered in Spanish): browser chat vs local agents, Brain (LLM) + Body (Harness) anatomy, Context Rot, Markdown specs and TDD, Inner vs Outer Harness, clean-context orchestration and live reproducible demos (`ops-check` with and without an Outer Harness, and a sanitized Hermes Agent operational safety-brake demo). Present this talk accurately as practical experimentation and engineering demos rather than enterprise production deployment of an agent platform.

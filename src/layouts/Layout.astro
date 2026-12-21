@@ -6,7 +6,7 @@ import BackToTop from "../components/BackToTop.astro";
 import FloatingContact from "../components/FloatingContact.astro";
 import CommandMenu from "../components/CommandMenu";
 import type { Locale, SiteContent } from "../i18n/content";
-import { BLOG_ENABLED } from "../config/site";
+import { BLOG_ENABLED, TALKS_ENABLED } from "../config/site";
 import { markdownPath } from "../lib/markdown";
 import { SITE_URL } from "../config/url.mjs";
 
@@ -39,6 +39,7 @@ const navLinks = [
   { label: content.nav.home, href: `${homePrefix}#hero` },
   { label: content.nav.about, href: `${homePrefix}#about` },
   { label: lang === "es" ? "CV y proyectos" : "CV and projects", href: `/${lang}/cv` },
+  ...(TALKS_ENABLED ? [{ label: content.nav.talks, href: `/${lang}/talks` }] : []),
   ...(BLOG_ENABLED ? [{ label: content.nav.blog, href: `/${lang}/blog` }] : []),
   { label: content.nav.contact, href: `${homePrefix}#contact` },
 ];
@@ -92,7 +93,7 @@ const desktopNavLinks = navLinks.filter((link) => link.href !== `${homePrefix}#h
         </div>
 
         <div class="flex shrink-0 items-center gap-1 min-[375px]:gap-1.5 sm:gap-2">
-          <div class="search-trigger-slot"><CommandMenu client:load blogEnabled={BLOG_ENABLED} lang={lang} email={content.profile.email} linkedin={content.profile.linkedin} githubHref={content.profile.github} /></div>
+          <div class="search-trigger-slot"><CommandMenu client:load blogEnabled={BLOG_ENABLED} talksEnabled={TALKS_ENABLED} lang={lang} email={content.profile.email} linkedin={content.profile.linkedin} githubHref={content.profile.github} /></div>
           <ModePicker lang={lang} mode={mode} isCv={isCv} />
           <LanguagePicker currentLang={lang} pathname={currentPath} />
           <details class="relative lg:hidden" data-mobile-nav>

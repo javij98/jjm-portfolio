@@ -90,6 +90,16 @@ Include a concise About me section that explains Javier's path from development
 to DevOps, his way of working and a small amount of personal context. Keep
 LinkedIn and GitHub on a separate line below the email actions at every width.
 
+## Talks & speaking
+
+Showcase selected technical talks on a dedicated `/{lang}/talks` page with
+individual detail pages (`/{lang}/talks/[slug]`), a concise preview on the home
+page, and a brief speaking block in both CV views. Include event metadata,
+session outline, live demo summaries, selected slide visuals and a clear
+speaking-inquiry callout linking to Contact. Keep optional resource hooks ready
+for a separate slides hub without storing heavy slide builds or raw PDFs in this
+repository.
+
 ## General style
 
 Desired feeling:

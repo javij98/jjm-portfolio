@@ -8,6 +8,8 @@ import Skills from "./sections/Skills.astro";
 import Education from "./sections/Education.astro";
 import TechnologyMarquee from "./sections/TechnologyMarquee.astro";
 import { SITE_BY_LANG, type Locale } from "../i18n/content";
+import { TALKS_ENABLED } from "../config/site";
+import { getPublishedTalks, TALKS_COPY } from "../data/talks";
 import { cvEmailHref } from "../lib/cv-actions";
 import { CV_DETAILS, CV_SKILL_LINES, CV_TRAINING } from "../data/cv-details";
 
@@ -15,6 +17,8 @@ interface Props { lang: Locale; view: "full" | "compact"; }
 const { lang, view } = Astro.props;
 const content = SITE_BY_LANG[lang];
 const training = CV_TRAINING;
+const talks = TALKS_ENABLED ? getPublishedTalks() : [];
+const talksCopy = TALKS_COPY[lang];
 
 const copy = lang === "es"
   ? {
@@ -135,6 +139,40 @@ const copy = lang === "es"
     <section id="skills" class="section-alt"><Skills content={content.skills} /></section>
     <section id="projects"><Projects content={content.projects} lang={lang} full embedded /></section>
     <section id="education" class="section-alt"><Education content={content.education} /></section>
+    {talks.length > 0 && (
+      <section id="speaking" aria-labelledby="cv-full-talks" class="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-20">
+        <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="mb-2 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-emerald-300">
+              <span aria-hidden="true" class="mr-2 text-cyan-400">//</span>{talksCopy.eyebrow}
+            </p>
+            <h2 id="cv-full-talks" class="text-3xl font-bold tracking-tight text-white sm:text-4xl">{talksCopy.cvHeading}</h2>
+          </div>
+          <a href={`/${lang}/talks`} class="nav-link inline-flex min-h-10 items-center font-mono text-xs font-medium text-cyan-200 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
+            {talksCopy.cvLinkLabel}<span aria-hidden="true" class="ml-1.5">↗</span>
+          </a>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          {talks.map((talk) => {
+            const data = talk.content[lang];
+            return (
+              <a
+                href={`/${lang}/talks/${talk.slug}`}
+                class="talk-card signal-hover flex flex-col rounded-xl border border-white/10 bg-slate-900/45 p-5 sm:p-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+              >
+                <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-emerald-300">
+                  <span>{data.event.shortDate}</span>
+                  <span class="text-slate-400">{data.event.duration}</span>
+                </div>
+                <h3 class="mt-2.5 text-lg font-semibold text-white">{data.title}</h3>
+                <p class="mt-2 text-sm leading-6 text-slate-300">{data.subtitle}</p>
+                <p class="mt-auto pt-4 font-mono text-xs text-slate-400">{data.event.audience}</p>
+              </a>
+            );
+          })}
+        </div>
+      </section>
+    )}
   </div>
   <article data-cv-panel="compact" hidden={view !== "compact"} class="mx-auto max-w-6xl px-5 pb-10 sm:px-6 sm:pb-14" aria-labelledby="cv-heading">
     <div class="grid gap-7 md:grid-cols-[1.15fr_0.85fr] md:gap-10">
@@ -252,6 +290,36 @@ const copy = lang === "es"
         </ul>
       </section>
     </div>
+
+    {talks.length > 0 && (
+      <section aria-labelledby="cv-talks" class="mt-9 border-t border-white/10 pt-7">
+        <div class="mb-4 flex flex-wrap items-baseline justify-between gap-3">
+          <h2 id="cv-talks" class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">{talksCopy.cvHeading}</h2>
+          <a href={`/${lang}/talks`} class="font-mono text-xs text-cyan-200 underline-offset-4 hover:text-white hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-cyan-300">
+            {talksCopy.cvLinkLabel} ↗
+          </a>
+        </div>
+        <div class="grid gap-3 sm:grid-cols-2">
+          {talks.map((talk) => {
+            const data = talk.content[lang];
+            return (
+              <article class="rounded-lg border border-white/10 bg-slate-900/50 p-4">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 class="font-semibold text-white">
+                    <a href={`/${lang}/talks/${talk.slug}`} class="rounded-sm underline-offset-4 hover:text-cyan-200 hover:underline focus-visible:outline-2 focus-visible:outline-cyan-300">
+                      {data.title}
+                    </a>
+                  </h3>
+                  <span class="font-mono text-xs text-cyan-200">{data.event.shortDate}</span>
+                </div>
+                <p class="mt-1 text-xs text-slate-400">{data.event.audience} · {data.event.duration}</p>
+                <p class="mt-2 text-sm leading-5 text-slate-300">{data.subtitle}</p>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+    )}
 
     <div class="mt-7 flex flex-wrap items-center justify-end gap-3 border-t border-white/10 pt-5 text-xs text-slate-500">
       <a href={content.profile.github} target="_blank" rel="noreferrer" class="rounded-sm text-slate-300 underline decoration-white/20 underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-cyan-300">GitHub</a>

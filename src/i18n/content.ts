@@ -67,6 +67,7 @@ export interface SiteContent {
     education: string;
     contact: string;
     menu: string;
+    talks: string;
     blog: string;
   };
   hero: {
@@ -192,6 +193,7 @@ export const SITE_ES: SiteContent = {
     education: "Formación",
     contact: "Contacto",
     menu: "Abrir navegación",
+    talks: "Charlas",
     blog: "Blog",
   },
   hero: {
@@ -654,6 +656,7 @@ export const SITE_EN: SiteContent = {
     education: "Education",
     contact: "Contact",
     menu: "Open navigation",
+    talks: "Talks",
     blog: "Blog",
   },
   hero: {

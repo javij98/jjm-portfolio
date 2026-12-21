@@ -58,7 +58,7 @@ test("every public page advertises a working Markdown alternative and llms.txt l
   try {
     const page = await browser.newPage({ javaScriptEnabled: false });
     for (const lang of ["es", "en"]) {
-      for (const suffix of ["", "/projects", "/blog", "/blog/del-desarrollo-a-devops", "/blog/plataforma-de-conocimiento-autoalojada", "/llm"]) {
+      for (const suffix of ["", "/projects", "/talks", "/talks/cultura-devops", "/talks/agentes-ia-harness-engineering", "/blog", "/blog/del-desarrollo-a-devops", "/blog/plataforma-de-conocimiento-autoalojada", "/llm"]) {
         await page.goto(`${baseUrl}/${lang}${suffix}`);
         const href = await page.locator('head link[rel="alternate"][type="text/markdown"]').getAttribute("href");
         assert.ok(href, `Missing Markdown alternative on /${lang}${suffix}`);

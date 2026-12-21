@@ -1,5 +1,6 @@
-import { BLOG_ENABLED } from "../config/site";
+import { BLOG_ENABLED, TALKS_ENABLED } from "../config/site";
 import { BLOG_POSTS, type BlogPost } from "../data/blog";
+import { getPublishedTalks, TALKS_COPY, type Talk } from "../data/talks";
 import { CV_PREVIEW } from "../data/cv-preview";
 import { CV_DETAILS, CV_SKILL_LINES, CV_TRAINING } from "../data/cv-details";
 import { LOCALES, SITE_BY_LANG, type Locale, type SiteContent } from "../i18n/content";
@@ -8,13 +9,13 @@ const labels = {
   es: {
     language: "Idioma", location: "Ubicación", website: "Web", markdown: "Perfil completo en Markdown",
     role: "Perfil", direction: "Dirección profesional", category: "Categoría", status: "Estado",
-    estimated: "Estimación", documented: "Resultado documentado", article: "Artículo original",
+    estimated: "Estimación", documented: "Resultado documentado", article: "Artículo original", talkLink: "Ficha de la charla",
     otherLanguage: "English version", otherLocale: "en", blogIntro: "Notas sobre DevOps, ingeniería y proyectos personales.",
   },
   en: {
     language: "Language", location: "Location", website: "Website", markdown: "Complete Markdown profile",
     role: "Role", direction: "Career direction", category: "Category", status: "Status",
-    estimated: "Estimate", documented: "Documented result", article: "Original article",
+    estimated: "Estimate", documented: "Documented result", article: "Original article", talkLink: "Talk details",
     otherLanguage: "Versión en español", otherLocale: "es", blogIntro: "Notes on DevOps, engineering and personal projects.",
   },
 } as const;
@@ -69,6 +70,48 @@ function postParts(post: BlogPost, lang: Locale, site: URL, level: number): stri
     link(labels[lang].article, `/${lang}/blog/${post.slug}`, site),
     inline(data.excerpt),
     ...data.paragraphs.map(inline),
+  ];
+}
+
+function talkParts(talk: Talk, lang: Locale, site: URL, level: number): string[] {
+  const data = talk.content[lang];
+  const copy = TALKS_COPY[lang];
+  const resourceLinks = [
+    ...(talk.resources?.slidesUrl ? [`- ${link(copy.slidesAction, talk.resources.slidesUrl, site)}`] : []),
+    ...(talk.resources?.downloadUrl ? [`- ${link(copy.downloadAction, talk.resources.downloadUrl, site)}`] : []),
+    ...(talk.resources?.repoUrl ? [`- ${link(copy.repoAction, talk.resources.repoUrl, site)}`] : []),
+  ];
+  return [
+    heading(level, data.title),
+    inline(data.subtitle),
+    field(labels[lang].category, data.category),
+    field(copy.dateLabel, data.event.dateLabel),
+    field(copy.audienceLabel, data.event.audience),
+    field(copy.formatLabel, `${data.event.format} · ${data.event.duration} · ${data.event.sessionNote}`),
+    field(copy.languageLabel, data.event.deliveryLanguageNote),
+    link(labels[lang].talkLink, `/${lang}/talks/${talk.slug}`, site),
+    inline(data.summary),
+    ...data.overview.map(inline),
+    heading(level + 1, copy.highlightsHeading),
+    list(data.highlights),
+    heading(level + 1, copy.agendaHeading),
+    list(data.agenda.map((item) => `${item.block} — ${item.title}: ${item.summary}`)),
+    heading(level + 1, copy.demosHeading),
+    list(data.demos.map((demo) => `${demo.title}: ${demo.summary}${demo.evidence ? ` ${demo.evidence}` : ""}`)),
+    field(copy.topicsHeading, data.topics.join(", ")),
+    ...(resourceLinks.length ? [heading(level + 1, copy.resourcesHeading), resourceLinks.join("\n")] : []),
+  ];
+}
+
+function talks(lang: Locale, site: URL): string[] {
+  if (!TALKS_ENABLED) return [];
+  const published = getPublishedTalks();
+  if (!published.length) return [];
+  const copy = TALKS_COPY[lang];
+  return [
+    heading(2, copy.pageHeading),
+    inline(copy.pageIntro),
+    ...published.flatMap((talk) => talkParts(talk, lang, site, 3)),
   ];
 }
 
@@ -158,6 +201,7 @@ export function portfolioMarkdown(lang: Locale, site: URL, options: { includeBlo
     list([...new Set([...education.training, ...CV_TRAINING.map((item) => `${item.name} · ${item.provider}`)])]),
     heading(3, lang === "es" ? "Idiomas" : "Languages"),
     inline(cv.languageLevels),
+    ...talks(lang, site),
     ...(options.includeBlog === false ? [] : blog(lang, site)),
     heading(2, contact.title),
     inline(contact.description),
@@ -169,15 +213,20 @@ export function portfolioMarkdown(lang: Locale, site: URL, options: { includeBlo
 export interface MarkdownRoute {
   lang: Locale;
   path: string;
-  kind: "portfolio" | "cv" | "projects" | "blog" | "post";
+  kind: "portfolio" | "cv" | "projects" | "talks" | "talk" | "blog" | "post";
   slug?: string;
 }
 
 export function markdownRoutes(): MarkdownRoute[] {
+  const publishedTalks = getPublishedTalks();
   return LOCALES.flatMap((lang): MarkdownRoute[] => [
     { lang, path: "index.md", kind: "portfolio" },
     { lang, path: "cv.md", kind: "cv" },
     { lang, path: "projects.md", kind: "projects" },
+    ...(TALKS_ENABLED ? [
+      { lang, path: "talks/index.md", kind: "talks" } as const,
+      ...publishedTalks.map((talk): MarkdownRoute => ({ lang, path: `talks/${talk.slug}.md`, kind: "talk", slug: talk.slug })),
+    ] : []),
     ...(BLOG_ENABLED ? [
       { lang, path: "blog/index.md", kind: "blog" } as const,
       ...BLOG_POSTS.map((post): MarkdownRoute => ({ lang, path: `blog/${post.slug}.md`, kind: "post", slug: post.slug })),
@@ -197,6 +246,19 @@ export function routeMarkdown(route: MarkdownRoute, site: URL): string {
       ...projects(content, route.lang),
     ]);
   }
+  if (route.kind === "talks") {
+    return document([
+      heading(1, `${content.profile.name} — ${content.nav.talks}`),
+      link(labels[route.lang].website, `/${route.lang}/talks`, site),
+      link(labels[route.lang].markdown, `/${route.lang}/index.md`, site),
+      ...talks(route.lang, site),
+    ]);
+  }
+  if (route.kind === "talk") {
+    const talk = getPublishedTalks().find((item) => item.slug === route.slug);
+    if (!talk) throw new Error(`Unknown talk: ${route.slug}`);
+    return document(talkParts(talk, route.lang, site, 1));
+  }
   if (route.kind === "blog") {
     return document([
       heading(1, `${content.profile.name} — ${content.nav.blog}`),
@@ -213,6 +275,7 @@ export function markdownPath(currentPath: string, lang: Locale): string {
   const suffix = currentPath.replace(/^\/(es|en)(?=\/|$)/, "").replace(/\/$/, "");
   if (!suffix || suffix === "/llm") return `/${lang}/index.md`;
   if (suffix === "/cv" || suffix.startsWith("/cv/")) return `/${lang}/cv.md`;
+  if (suffix === "/talks") return `/${lang}/talks/index.md`;
   if (suffix === "/blog") return `/${lang}/blog/index.md`;
   return `/${lang}${suffix}.md`;
 }
@@ -230,6 +293,10 @@ export function llmsIndex(site: URL): string {
     `- ${link("CV in English", "/en/cv.md", site)}: Complete professional profile without blog articles.\n- ${link("CV en español", "/es/cv.md", site)}: Perfil profesional completo sin artículos del blog.`,
     heading(2, "Projects"),
     `- ${link("Personal projects in English", "/en/projects.md", site)}: Full descriptions, highlights and technologies.\n- ${link("Proyectos personales en español", "/es/projects.md", site)}: Descripciones completas, aspectos destacados y tecnologías.`,
+    ...(TALKS_ENABLED ? [
+      heading(2, "Talks"),
+      `- ${link("Technical talks in English", "/en/talks/index.md", site)}: Session overviews, outlines and live demo summaries.\n- ${link("Charlas técnicas en español", "/es/talks/index.md", site)}: Fichas completas de ponencias, temario y demos en directo.`,
+    ] : []),
     ...(BLOG_ENABLED ? [
       heading(2, "Blog"),
       `- ${link("Articles in English", "/en/blog/index.md", site)}: All published articles in full.\n- ${link("Artículos en español", "/es/blog/index.md", site)}: Todos los artículos publicados completos.`,
