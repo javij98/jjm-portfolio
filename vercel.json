@@ -1,5 +1,17 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/slides",
+      "destination": "https://slides.javierjimenez.dev/",
+      "permanent": true
+    },
+    {
+      "source": "/slides/:path*",
+      "destination": "https://slides.javierjimenez.dev/:path*",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/es/:path*.md",

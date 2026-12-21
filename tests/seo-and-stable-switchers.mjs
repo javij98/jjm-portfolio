@@ -23,7 +23,7 @@ test("mode and language selectors keep their coordinates across routes, modes an
       await page.goto(`${baseUrl}/es`);
       const reference = await positions(page);
       for (const lang of ["es", "en"]) {
-        for (const suffix of ["/llm", "/projects", "/blog", "/blog/del-desarrollo-a-devops", ""]) {
+        for (const suffix of ["/llm", "/projects", "/talks", "/talks/cultura-devops", "/blog", "/blog/del-desarrollo-a-devops", ""]) {
           await page.goto(`${baseUrl}/${lang}${suffix}`);
           const current = await positions(page);
           for (let index = 0; index < reference.length; index++) {
@@ -52,7 +52,7 @@ test("metadata, robots, sitemap and Markdown all identify the official domain", 
   try {
     const page = await browser.newPage({ javaScriptEnabled: false });
     for (const lang of ["es", "en"]) {
-      for (const suffix of ["", "/projects", "/blog", "/blog/del-desarrollo-a-devops", "/llm"]) {
+      for (const suffix of ["", "/projects", "/talks", "/talks/cultura-devops", "/talks/agentes-ia-harness-engineering", "/blog", "/blog/del-desarrollo-a-devops", "/llm"]) {
         await page.goto(`${baseUrl}/${lang}${suffix}`);
         const canonical = await page.locator('head link[rel="canonical"]').getAttribute("href");
         assert.equal(canonical, `${origin}/${lang}${suffix === "/llm" ? "" : suffix}`);
@@ -65,7 +65,7 @@ test("metadata, robots, sitemap and Markdown all identify the official domain", 
           if (href.startsWith("https://")) assert.equal(new URL(href).origin, origin, href);
         }
       }
-      for (const path of [`/${lang}/index.md`, `/${lang}/projects.md`, `/${lang}/blog/index.md`]) {
+      for (const path of [`/${lang}/index.md`, `/${lang}/projects.md`, `/${lang}/talks/index.md`, `/${lang}/talks/cultura-devops.md`, `/${lang}/blog/index.md`]) {
         const response = await page.request.get(`${baseUrl}${path}`);
         assert.equal(response.status(), 200, path);
         const markdown = await response.text();
@@ -77,8 +77,8 @@ test("metadata, robots, sitemap and Markdown all identify the official domain", 
     assert.equal(await robots.text(), `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
     const sitemap = await page.request.get(`${baseUrl}/sitemap.xml`);
     const paths = [...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => new URL(match[1]));
-    assert.equal(paths.length, 14);
-    for (const path of ["/es/cv", "/es/cv/compact", "/en/cv", "/en/cv/compact"]) {
+    assert.equal(paths.length, 20);
+    for (const path of ["/es/cv", "/es/cv/compact", "/en/cv", "/en/cv/compact", "/es/talks", "/en/talks", "/es/talks/cultura-devops", "/en/talks/agentes-ia-harness-engineering"]) {
       assert.ok(paths.some((url) => url.pathname === path), `Missing ${path} in sitemap`);
     }
     for (const url of paths) {

@@ -13,6 +13,7 @@ import {
   Layers3,
   Linkedin,
   Mail,
+  Presentation,
   UserRound,
   Search,
   X,
@@ -28,6 +29,7 @@ interface Props {
   linkedin: string;
   githubHref: string;
   blogEnabled: boolean;
+  talksEnabled: boolean;
 }
 
 interface MenuItem {
@@ -37,7 +39,7 @@ interface MenuItem {
   action: () => void;
 }
 
-export default function CommandMenu({ lang, email, linkedin, githubHref, blogEnabled }: Props) {
+export default function CommandMenu({ lang, email, linkedin, githubHref, blogEnabled, talksEnabled }: Props) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [entries, setEntries] = useState<SearchEntry[]>([]);
@@ -113,6 +115,7 @@ export default function CommandMenu({ lang, email, linkedin, githubHref, blogEna
     { label: labels.items[3], keywords: "experience experiencia career", icon: Briefcase, action: () => navigateCvSection("experience") },
     { label: labels.items[4], keywords: "skills competencias stack", icon: Layers3, action: () => navigateCvSection("skills") },
     { label: labels.items[5], keywords: "education formacion", icon: GraduationCap, action: () => navigateCvSection("education") },
+    ...(talksEnabled ? [{ label: isSpanish ? "Charlas" : "Talks", keywords: "talks charlas ponencias speaking slides", icon: Presentation, action: () => window.location.assign(`/${lang}/talks`) }] : []),
     ...(blogEnabled ? [{ label: "Blog", keywords: "blog articles notas posts", icon: BookOpen, action: () => window.location.assign(`/${lang}/blog`) }] : []),
     { label: "CV", keywords: "cv curriculum resume", icon: FileText, action: () => window.location.assign(`/${lang}/cv`) },
     { label: labels.items[6], keywords: "contact contacto", icon: Mail, action: () => navigate("contact") },

@@ -22,6 +22,7 @@ const equivalentWords = [
   ["project", "projects", "proyecto", "proyectos"], ["experience", "experiencia"],
   ["skill", "skills", "competencia", "competencias", "habilidad", "habilidades"],
   ["education", "training", "formacion"], ["contact", "contacto"],
+  ["talk", "talks", "charla", "charlas", "ponencia", "ponencias", "speaking", "slides", "diapositivas"],
   ["cv", "curriculum", "resume"],
 ];
 const aliases = new Map(equivalentWords.flatMap((words) => words.map((word) => [word, words[0]] as const)));
@@ -91,6 +92,7 @@ function extract(doc: Document, path: string, lang: Locale): SearchEntry[] {
   const home = path === `/${lang}`;
   const projects = path === `/${lang}/projects`;
   const blogPost = path.startsWith(`/${lang}/blog/`);
+  const talkDetail = path.startsWith(`/${lang}/talks/`);
   const cv = path === `/${lang}/cv/compact`;
   const fullCv = path === `/${lang}/cv`;
   const entries: SearchEntry[] = [];
@@ -127,9 +129,14 @@ function extract(doc: Document, path: string, lang: Locale): SearchEntry[] {
     main.querySelectorAll<HTMLDialogElement>("dialog[id^='project-dialog-']").forEach((dialog) => {
       add(dialog, dialog.querySelector("h2")?.textContent?.trim() ?? "", lang === "es" ? "Proyecto" : "Project", `${path}#${dialog.id}`);
     });
-  } else if (blogPost || cv) {
+  } else if (blogPost || talkDetail || cv) {
     const article = main.querySelector("article");
-    if (article) add(article, cv ? "CV" : article.querySelector("h1")?.textContent?.trim() ?? "", cv ? (lang === "es" ? "Currículum" : "Résumé") : "Blog", path);
+    const source = cv
+      ? (lang === "es" ? "Currículum" : "Résumé")
+      : talkDetail
+        ? (lang === "es" ? "Charla" : "Talk")
+        : "Blog";
+    if (article) add(article, cv ? "CV" : article.querySelector("h1")?.textContent?.trim() ?? "", source, path);
   } else {
     const title = main.querySelector("h1, h2")?.textContent?.trim();
     if (title) add(main, title, lang === "es" ? "Página" : "Page", path);

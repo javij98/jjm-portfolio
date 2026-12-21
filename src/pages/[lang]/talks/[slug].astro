@@ -1,0 +1,264 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import { RELATED_TALKS_LIMIT, TALKS_ENABLED } from "../../../config/site";
+import { getPublishedTalks, getRelatedTalks, TALKS_COPY, type Talk } from "../../../data/talks";
+import { LOCALES, SITE_BY_LANG, isLocale, type Locale } from "../../../i18n/content";
+
+export function getStaticPaths() {
+  if (!TALKS_ENABLED) return [];
+  const talks = getPublishedTalks();
+  return LOCALES.flatMap((lang) =>
+    talks.map((talk) => ({
+      params: { lang, slug: talk.slug },
+      props: { talk },
+    })),
+  );
+}
+
+const langParam = Astro.params.lang ?? "es";
+if (!isLocale(langParam)) throw new Error(`Unsupported locale: ${langParam}`);
+const lang: Locale = langParam;
+const content = SITE_BY_LANG[lang];
+const copy = TALKS_COPY[lang];
+const { talk } = Astro.props as { talk: Talk };
+const data = talk.content[lang];
+const { items: otherTalks, hasMore: hasMoreTalks } = getRelatedTalks(talk.slug, RELATED_TALKS_LIMIT);
+const hasResources = Boolean(talk.resources?.slidesUrl || talk.resources?.downloadUrl || talk.resources?.repoUrl);
+const mailtoHref = `mailto:${content.profile.email}?subject=${encodeURIComponent(`${copy.ctaMailSubject}: ${data.title}`)}`;
+---
+
+<Layout
+  lang={lang}
+  content={content}
+  currentPath={Astro.url.pathname}
+  pageTitle={data.title}
+  pageDescription={data.summary}
+  article
+>
+  <article class="mx-auto max-w-4xl px-5 pb-18 pt-8 sm:px-6 sm:pb-24 sm:pt-10" data-talk-detail>
+    <a
+      href={`/${lang}/talks`}
+      class="signal-hover inline-flex rounded-md border-b border-cyan-400/40 px-2 pb-1 font-mono text-xs text-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+    >
+      ← {copy.backToTalksLabel}
+    </a>
+
+    <header class="mt-10">
+      <p class="font-mono text-xs uppercase tracking-[0.18em] text-emerald-300">{data.category}</p>
+      <h1 class="mt-4 text-3xl font-bold leading-tight tracking-tight text-white sm:text-5xl">{data.title}</h1>
+      <p class="mt-5 max-w-3xl text-lg leading-8 text-slate-300 sm:text-xl">{data.subtitle}</p>
+
+      <div class="mt-8 overflow-hidden rounded-2xl border border-white/12 bg-[#070d19]">
+        <img
+          src={talk.cover.src}
+          alt={data.title}
+          width={talk.cover.width}
+          height={talk.cover.height}
+          decoding="sync"
+          class="aspect-[16/9] max-h-[26rem] w-full object-cover"
+        />
+      </div>
+
+      <dl
+        aria-label={copy.eventDetailsLabel}
+        class="mt-6 grid gap-4 rounded-2xl border border-white/10 bg-slate-900/50 p-5 sm:grid-cols-2 sm:p-6 lg:grid-cols-3"
+      >
+        <div>
+          <dt class="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">{copy.dateLabel}</dt>
+          <dd class="mt-1 text-sm font-medium text-white">{data.event.dateLabel}</dd>
+        </div>
+        <div>
+          <dt class="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">{copy.audienceLabel}</dt>
+          <dd class="mt-1 text-sm font-medium text-white">{data.event.audience}</dd>
+        </div>
+        <div>
+          <dt class="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">{copy.formatLabel}</dt>
+          <dd class="mt-1 text-sm font-medium text-white">{data.event.format}</dd>
+        </div>
+        <div>
+          <dt class="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">{copy.durationLabel}</dt>
+          <dd class="mt-1 text-sm font-medium text-white">{data.event.duration}</dd>
+        </div>
+        <div>
+          <dt class="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">{copy.slidesCountLabel}</dt>
+          <dd class="mt-1 text-sm font-medium text-white">{data.event.sessionNote}</dd>
+        </div>
+        <div>
+          <dt class="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">{copy.languageLabel}</dt>
+          <dd class="mt-1 text-sm font-medium text-white">{data.event.deliveryLanguageNote}</dd>
+        </div>
+      </dl>
+
+      {hasResources && (
+        <div class="mt-6 flex flex-wrap gap-3" aria-label={copy.resourcesHeading}>
+          {talk.resources?.slidesUrl && (
+            <a
+              href={talk.resources.slidesUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="signal-hover inline-flex min-h-11 items-center rounded-lg border border-emerald-300 bg-emerald-400 px-5 py-2.5 text-sm font-semibold text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300"
+            >
+              {copy.slidesAction}<span aria-hidden="true" class="ml-2">↗</span>
+            </a>
+          )}
+          {talk.resources?.downloadUrl && (
+            <a
+              href={talk.resources.downloadUrl}
+              download
+              class="signal-hover inline-flex min-h-11 items-center rounded-lg border border-cyan-300/45 bg-cyan-300/10 px-5 py-2.5 text-sm font-semibold text-cyan-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+            >
+              {copy.downloadAction}
+            </a>
+          )}
+          {talk.resources?.repoUrl && (
+            <a
+              href={talk.resources.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="signal-hover inline-flex min-h-11 items-center rounded-lg border border-white/20 px-5 py-2.5 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+            >
+              {copy.repoAction}<span aria-hidden="true" class="ml-2">↗</span>
+            </a>
+          )}
+        </div>
+      )}
+    </header>
+
+    <section class="mt-12 space-y-5 border-t border-white/10 pt-10" aria-labelledby="talk-overview">
+      <h2 id="talk-overview" class="font-mono text-xs uppercase tracking-[0.18em] text-emerald-300">{copy.overviewHeading}</h2>
+      {data.overview.map((paragraph) => (
+        <p class="text-base leading-8 text-slate-200">{paragraph}</p>
+      ))}
+    </section>
+
+    <section class="mt-12 border-t border-white/10 pt-10" aria-labelledby="talk-highlights">
+      <h2 id="talk-highlights" class="font-mono text-xs uppercase tracking-[0.18em] text-emerald-300">{copy.highlightsHeading}</h2>
+      <ul class="mt-5 grid gap-4 sm:grid-cols-2">
+        {data.highlights.map((item) => (
+          <li class="flex gap-3 rounded-xl border border-white/10 bg-slate-900/35 p-4 text-sm leading-6 text-slate-200">
+            <span aria-hidden="true" class="shrink-0 font-mono text-emerald-300">→</span>
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="mt-12 border-t border-white/10 pt-10" aria-labelledby="talk-agenda">
+      <h2 id="talk-agenda" class="font-mono text-xs uppercase tracking-[0.18em] text-emerald-300">{copy.agendaHeading}</h2>
+      <ol class="mt-6 space-y-5 border-l border-emerald-400/35 pl-5 sm:pl-6">
+        {data.agenda.map((item) => (
+          <li class="relative">
+            <span class="absolute -left-[25px] top-2 h-2 w-2 rounded-full bg-emerald-300 sm:-left-[29px]" aria-hidden="true"></span>
+            <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-cyan-300">{item.block}</p>
+            <h3 class="mt-1 text-lg font-semibold text-white">{item.title}</h3>
+            <p class="mt-2 text-sm leading-7 text-slate-300">{item.summary}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="mt-12 border-t border-white/10 pt-10" aria-labelledby="talk-demos">
+      <h2 id="talk-demos" class="font-mono text-xs uppercase tracking-[0.18em] text-emerald-300">{copy.demosHeading}</h2>
+      <div class="mt-5 space-y-4">
+        {data.demos.map((demo) => (
+          <div class="rounded-xl border border-white/10 bg-slate-900/55 p-5 sm:p-6">
+            <h3 class="text-base font-semibold text-white sm:text-lg">{demo.title}</h3>
+            <p class="mt-2.5 text-sm leading-7 text-slate-300">{demo.summary}</p>
+            {demo.evidence && (
+              <p class="mt-4 rounded-lg border border-emerald-300/20 bg-emerald-300/5 px-4 py-3 text-sm leading-6 text-emerald-100">
+                {demo.evidence}
+              </p>
+            )}
+          </div>
+        ))}
+      </div>
+    </section>
+
+    {data.visuals.length > 0 && (
+      <section class="mt-12 border-t border-white/10 pt-10" aria-labelledby="talk-visuals">
+        <h2 id="talk-visuals" class="font-mono text-xs uppercase tracking-[0.18em] text-emerald-300">{copy.visualsHeading}</h2>
+        <p class="mt-2 text-sm text-slate-400">{copy.visualsNote}</p>
+        <div class="mt-5 grid gap-5 sm:grid-cols-2">
+          {data.visuals.map((visual) => (
+            <figure class="overflow-hidden rounded-xl border border-white/12 bg-[#080f1c]">
+              <img
+                src={visual.src}
+                alt={visual.alt}
+                width={visual.width}
+                height={visual.height}
+                decoding="sync"
+                class="aspect-[16/9] w-full object-cover"
+              />
+              <figcaption class="border-t border-white/10 px-4 py-3 text-xs leading-5 text-slate-300">
+                {visual.caption}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="mt-12 border-t border-white/10 pt-10" aria-labelledby="talk-topics">
+      <h2 id="talk-topics" class="font-mono text-xs uppercase tracking-[0.18em] text-emerald-300">{copy.topicsHeading}</h2>
+      <ul class="mt-4 flex flex-wrap gap-2">
+        {data.topics.map((topic) => (
+          <li class="rounded-md border border-cyan-300/20 bg-cyan-300/5 px-2.5 py-1 font-mono text-xs text-cyan-100">{topic}</li>
+        ))}
+      </ul>
+    </section>
+
+    {otherTalks.length > 0 && (
+      <section class="mt-12 border-t border-white/10 pt-10" aria-labelledby="talk-related">
+        <div class="flex flex-wrap items-baseline justify-between gap-3">
+          <h2 id="talk-related" class="font-mono text-xs uppercase tracking-[0.18em] text-slate-400">{copy.moreTalksHeading}</h2>
+          {hasMoreTalks && (
+            <a href={`/${lang}/talks`} class="nav-link font-mono text-xs text-cyan-200 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
+              {copy.viewAllLabel}<span aria-hidden="true" class="ml-1.5">↗</span>
+            </a>
+          )}
+        </div>
+        <div class:list={["mt-4 grid gap-4", otherTalks.length > 1 && "sm:grid-cols-2"]}>
+          {otherTalks.map((other) => {
+            const otherData = other.content[lang];
+            return (
+              <a
+                href={`/${lang}/talks/${other.slug}`}
+                class:list={[
+                  "talk-card signal-hover group flex flex-col gap-3 rounded-xl border border-white/12 bg-slate-900/40 p-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300",
+                  otherTalks.length === 1 && "sm:flex-row sm:items-center sm:justify-between",
+                ]}
+              >
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] uppercase tracking-[0.16em] text-emerald-300">
+                    <span>{otherData.category}</span>
+                    <span aria-hidden="true" class="text-slate-600">·</span>
+                    <span class="text-slate-400">{otherData.event.shortDate}</span>
+                  </div>
+                  <h3 class="mt-2 text-lg font-semibold text-white">{otherData.title}</h3>
+                  <p class="mt-1 text-sm leading-6 text-slate-300">{otherData.subtitle}</p>
+                </div>
+                <span class:list={["shrink-0 font-mono text-xs text-cyan-200", otherTalks.length > 1 && "mt-auto pt-2"]}>
+                  {copy.viewDetailsLabel} <span aria-hidden="true">↗</span>
+                </span>
+              </a>
+            );
+          })}
+        </div>
+      </section>
+    )}
+
+    <section class="mt-12 rounded-2xl border border-cyan-300/20 bg-slate-900/55 p-6 sm:p-8" aria-labelledby="talk-cta-heading">
+      <p class="font-mono text-xs uppercase tracking-[0.18em] text-emerald-300">{copy.ctaEyebrow}</p>
+      <h2 id="talk-cta-heading" class="mt-2.5 text-xl font-bold tracking-tight text-white sm:text-2xl">{copy.ctaTitle}</h2>
+      <p class="mt-3 text-sm leading-7 text-slate-300 sm:text-base">{copy.ctaText}</p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href={mailtoHref} class="signal-hover inline-flex min-h-11 items-center justify-center rounded-lg border border-emerald-300 bg-emerald-400 px-5 py-2.5 text-sm font-semibold text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300">
+          {copy.ctaPrimary}<span aria-hidden="true" class="ml-2">↗</span>
+        </a>
+        <a href={`/${lang}#contact`} class="signal-hover inline-flex min-h-11 items-center justify-center rounded-lg border border-white/20 px-5 py-2.5 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
+          {copy.ctaSecondary}
+        </a>
+      </div>
+    </section>
+  </article>
+</Layout>
