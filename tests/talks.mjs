@@ -52,14 +52,14 @@ test("talk detail pages preserve exact route across language switches and link t
     assert.match(await page.locator("main h1").textContent(), /Agentes de IA y Harness Engineering/);
     assert.equal((await page.locator("#talk-related").textContent()).trim(), "Otras charlas");
     assert.equal(
-      await page.locator('a[href="https://slides.javierjimenez.dev/agentes-ia-harness-engineering/"]').count(),
+      await page.locator('a[href="https://slides.javierjimenez.dev"]').count(),
       1,
-      "talk page should link to interactive slides",
+      "talk page should point cleanly to the central slides portal",
     );
     assert.equal(
-      await page.locator('a[href="https://slides.javierjimenez.dev/pdf/agentes-ia-harness-engineering.pdf"]').count(),
-      1,
-      "talk page should link to downloadable PDF",
+      await page.locator('a[href*="slides.javierjimenez.dev/pdf/"]').count(),
+      0,
+      "talk page should not duplicate direct per-talk PDF links",
     );
     assert.equal(await page.locator('header a[lang="en"]').getAttribute("href"), "/en/talks/agentes-ia-harness-engineering");
     await page.locator('header a[lang="en"]').click();
