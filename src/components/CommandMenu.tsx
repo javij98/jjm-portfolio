@@ -122,7 +122,7 @@ export default function CommandMenu({ lang, email, linkedin, githubHref, blogEna
     { label: labels.items[6], keywords: "contact contacto", icon: Mail, action: () => navigate("contact") },
   ];
   const links: MenuItem[] = [
-    ...(talksEnabled ? [{ label: isSpanish ? "Diapositivas (slides.javierjimenez.dev)" : "Slides (slides.javierjimenez.dev)", keywords: "slides diapositivas presentaciones pdf charlas talks", icon: Presentation, action: () => window.open(SLIDES_HUB_URL, "_blank", "noopener,noreferrer") }] : []),
+    ...(talksEnabled ? [{ label: isSpanish ? "Ver presentaciones y PDFs" : "View presentations & PDFs", keywords: "slides diapositivas presentaciones pdf charlas talks", icon: Presentation, action: () => window.open(SLIDES_HUB_URL, "_blank", "noopener,noreferrer") }] : []),
     { label: labels.items[7], keywords: "github code", icon: Github, action: () => window.open(githubHref, "_blank", "noopener,noreferrer") },
     { label: labels.items[8], keywords: "linkedin social", icon: Linkedin, action: () => window.open(linkedin, "_blank", "noopener,noreferrer") },
     { label: labels.items[9], keywords: "email mail", icon: Mail, action: () => window.location.assign(`mailto:${email}`) },
