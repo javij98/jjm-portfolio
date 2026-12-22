@@ -94,11 +94,17 @@ LinkedIn and GitHub on a separate line below the email actions at every width.
 
 Showcase selected technical talks on a dedicated `/{lang}/talks` page with
 individual detail pages (`/{lang}/talks/[slug]`), a concise preview on the home
-page, and a brief speaking block in both CV views. Include event metadata,
-session outline, live demo summaries, selected slide visuals and a clear
-speaking-inquiry callout linking to Contact. Keep optional resource hooks ready
-for a separate slides hub without storing heavy slide builds or raw PDFs in this
-repository.
+page (`#talks`), an entry in the navigation, footer, About, Contact and `Cmd+K`
+search, and a brief speaking block in both CV views (included in the in-page
+contents index). Use a warm, approachable, learning-focused voice that explains
+the journey of each talk rather than dry bullet-like summaries. Include event
+metadata, session outline, live demo summaries, selected slide visuals, a
+dynamic list of other talks and a clear speaking-inquiry callout linking to
+Contact. Link centrally to the external slides portal (`SLIDES_HUB_URL` →
+`https://slides.javierjimenez.dev`) using friendly action labels and subtle
+icons rather than raw domain URLs, and never store heavy Slidev builds or raw
+PDFs in this repository. Mirror published talks across `/{lang}/talks/index.md`,
+`/{lang}/talks/{slug}.md`, `/{lang}/index.md`, `/{lang}/cv.md` and `/llms.txt`.
 
 ## General style
 
