@@ -4,6 +4,9 @@ export const BLOG_ENABLED = true;
 /** Cambia este valor para mostrar u ocultar la sección de charlas en toda la web. */
 export const TALKS_ENABLED = true;
 
+/** Portal independiente con las presentaciones interactivas y PDFs. */
+export const SLIDES_HUB_URL = "https://slides.javierjimenez.dev";
+
 /** Número de charlas visibles en la portada antes de «ver todas». */
 export const HOME_TALKS_PREVIEW_LIMIT = 2;
 

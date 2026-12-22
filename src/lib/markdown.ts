@@ -1,4 +1,4 @@
-import { BLOG_ENABLED, TALKS_ENABLED } from "../config/site";
+import { BLOG_ENABLED, SLIDES_HUB_URL, TALKS_ENABLED } from "../config/site";
 import { BLOG_POSTS, type BlogPost } from "../data/blog";
 import { getPublishedTalks, TALKS_COPY, type Talk } from "../data/talks";
 import { CV_PREVIEW } from "../data/cv-preview";
@@ -111,6 +111,7 @@ function talks(lang: Locale, site: URL): string[] {
   return [
     heading(2, copy.pageHeading),
     inline(copy.pageIntro),
+    link(copy.slidesHubLabel, SLIDES_HUB_URL, site),
     ...published.flatMap((talk) => talkParts(talk, lang, site, 3)),
   ];
 }

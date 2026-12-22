@@ -1,6 +1,6 @@
 ---
 import type { Locale } from "../../i18n/content";
-import { HOME_TALKS_PREVIEW_LIMIT } from "../../config/site";
+import { HOME_TALKS_PREVIEW_LIMIT, SLIDES_HUB_URL } from "../../config/site";
 import { getFeaturedTalks, getPublishedTalks, TALKS_COPY } from "../../data/talks";
 import SectionHeading from "./SectionHeading.astro";
 
@@ -40,8 +40,8 @@ const mailtoHref = `mailto:${email}?subject=${encodeURIComponent(copy.ctaMailSub
             ))}
           </ul>
           <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
-            <a href="https://slides.javierjimenez.dev" target="_blank" rel="noopener noreferrer" class="nav-link inline-flex min-h-10 items-center font-mono text-xs font-medium text-cyan-200 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
-              {copy.slidesHubLabel}<span aria-hidden="true" class="ml-1.5">↗</span>
+            <a href={SLIDES_HUB_URL} target="_blank" rel="noopener noreferrer" class="signal-hover inline-flex min-h-10 items-center rounded-lg border border-cyan-300/40 bg-cyan-300/10 px-4 py-2 font-mono text-xs font-medium text-cyan-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
+              {copy.slidesHubAction}<span aria-hidden="true" class="ml-1.5">↗</span>
             </a>
             <a href="#speaking-cta" class="nav-link inline-flex min-h-10 items-center font-mono text-xs font-medium text-emerald-300 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
               {copy.inviteShortLabel}<span aria-hidden="true" class="ml-1.5">↓</span>

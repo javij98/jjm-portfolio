@@ -1,6 +1,6 @@
 ---
 import Layout from "../../../layouts/Layout.astro";
-import { RELATED_TALKS_LIMIT, TALKS_ENABLED } from "../../../config/site";
+import { RELATED_TALKS_LIMIT, SLIDES_HUB_URL, TALKS_ENABLED } from "../../../config/site";
 import { getPublishedTalks, getRelatedTalks, TALKS_COPY, type Talk } from "../../../data/talks";
 import { LOCALES, SITE_BY_LANG, isLocale, type Locale } from "../../../i18n/content";
 
@@ -23,7 +23,6 @@ const copy = TALKS_COPY[lang];
 const { talk } = Astro.props as { talk: Talk };
 const data = talk.content[lang];
 const { items: otherTalks, hasMore: hasMoreTalks } = getRelatedTalks(talk.slug, RELATED_TALKS_LIMIT);
-const hasResources = Boolean(talk.resources?.slidesUrl || talk.resources?.downloadUrl || talk.resources?.repoUrl);
 const mailtoHref = `mailto:${content.profile.email}?subject=${encodeURIComponent(`${copy.ctaMailSubject}: ${data.title}`)}`;
 ---
 
@@ -89,39 +88,26 @@ const mailtoHref = `mailto:${content.profile.email}?subject=${encodeURIComponent
         </div>
       </dl>
 
-      {hasResources && (
-        <div class="mt-6 flex flex-wrap gap-3" aria-label={copy.resourcesHeading}>
-          {talk.resources?.slidesUrl && (
-            <a
-              href={talk.resources.slidesUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="signal-hover inline-flex min-h-11 items-center rounded-lg border border-emerald-300 bg-emerald-400 px-5 py-2.5 text-sm font-semibold text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300"
-            >
-              {copy.slidesAction}<span aria-hidden="true" class="ml-2">↗</span>
-            </a>
-          )}
-          {talk.resources?.downloadUrl && (
-            <a
-              href={talk.resources.downloadUrl}
-              download
-              class="signal-hover inline-flex min-h-11 items-center rounded-lg border border-cyan-300/45 bg-cyan-300/10 px-5 py-2.5 text-sm font-semibold text-cyan-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
-            >
-              {copy.downloadAction}
-            </a>
-          )}
-          {talk.resources?.repoUrl && (
-            <a
-              href={talk.resources.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="signal-hover inline-flex min-h-11 items-center rounded-lg border border-white/20 px-5 py-2.5 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
-            >
-              {copy.repoAction}<span aria-hidden="true" class="ml-2">↗</span>
-            </a>
-          )}
-        </div>
-      )}
+      <div class="mt-6 flex flex-wrap items-center gap-3" aria-label={copy.resourcesHeading}>
+        <a
+          href={SLIDES_HUB_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="signal-hover inline-flex min-h-11 items-center rounded-lg border border-cyan-300/45 bg-cyan-300/10 px-5 py-2.5 text-sm font-semibold text-cyan-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+        >
+          {copy.slidesHubLabel}<span aria-hidden="true" class="ml-2">↗</span>
+        </a>
+        {talk.resources?.repoUrl && (
+          <a
+            href={talk.resources.repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="signal-hover inline-flex min-h-11 items-center rounded-lg border border-white/20 px-5 py-2.5 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+          >
+            {copy.repoAction}<span aria-hidden="true" class="ml-2">↗</span>
+          </a>
+        )}
+      </div>
     </header>
 
     <section class="mt-12 space-y-5 border-t border-white/10 pt-10" aria-labelledby="talk-overview">

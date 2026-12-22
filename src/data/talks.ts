@@ -84,10 +84,6 @@ export const TALKS: Talk[] = [
       width: 1280,
       height: 720,
     },
-    resources: {
-      slidesUrl: "https://slides.javierjimenez.dev/cultura-devops/",
-      downloadUrl: "https://slides.javierjimenez.dev/pdf/cultura-devops.pdf",
-    },
     content: {
       es: {
         category: "DevOps y entrega continua",
@@ -259,10 +255,6 @@ export const TALKS: Talk[] = [
       src: "/images/talks/agentes-ia-harness-cover.webp",
       width: 1280,
       height: 720,
-    },
-    resources: {
-      slidesUrl: "https://slides.javierjimenez.dev/agentes-ia-harness-engineering/",
-      downloadUrl: "https://slides.javierjimenez.dev/pdf/agentes-ia-harness-engineering.pdf",
     },
     content: {
       es: {
@@ -509,7 +501,8 @@ export const TALKS_COPY = {
     viewDetailsLabel: "Ver ficha de la charla",
     viewAllLabel: "Ver todas las charlas",
     inviteShortLabel: "¿Buscas una charla técnica?",
-    slidesHubLabel: "Ver diapositivas y descargas",
+    slidesHubLabel: "Diapositivas y PDFs en slides.javierjimenez.dev",
+    slidesHubAction: "Ir a slides.javierjimenez.dev",
     backToTalksLabel: "Volver a charlas",
     eventDetailsLabel: "Datos de la sesión",
     dateLabel: "Fecha",
@@ -526,8 +519,8 @@ export const TALKS_COPY = {
     visualsNote: "Diagramas originales incluidos en las diapositivas de la sesión.",
     topicsHeading: "Temas tratados",
     resourcesHeading: "Materiales",
-    slidesAction: "Ver diapositivas",
-    downloadAction: "Descargar PDF",
+    slidesAction: "Ver presentación",
+    downloadAction: "Ver PDF",
     repoAction: "Ver repositorio de demos",
     moreTalksHeading: "Otras charlas",
     ctaEyebrow: "Ponencias y talleres",
@@ -566,7 +559,8 @@ export const TALKS_COPY = {
     viewDetailsLabel: "View talk details",
     viewAllLabel: "View all talks",
     inviteShortLabel: "Looking for a technical talk?",
-    slidesHubLabel: "Browse slides & PDF downloads",
+    slidesHubLabel: "Slides & PDFs on slides.javierjimenez.dev",
+    slidesHubAction: "Open slides.javierjimenez.dev",
     backToTalksLabel: "Back to talks",
     eventDetailsLabel: "Session details",
     dateLabel: "Date",
@@ -583,8 +577,8 @@ export const TALKS_COPY = {
     visualsNote: "Original diagrams from the slide deck (delivered in Spanish).",
     topicsHeading: "Topics covered",
     resourcesHeading: "Resources",
-    slidesAction: "View slides",
-    downloadAction: "Download PDF",
+    slidesAction: "View presentation",
+    downloadAction: "View PDF",
     repoAction: "View demo repository",
     moreTalksHeading: "More talks",
     ctaEyebrow: "Talks & workshops",
