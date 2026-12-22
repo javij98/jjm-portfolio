@@ -1,14 +1,16 @@
 ---
-import type { SiteContent } from "../../i18n/content";
+import type { Locale, SiteContent } from "../../i18n/content";
+import { SLIDES_HUB_URL, TALKS_ENABLED } from "../../config/site";
 import SectionHeading from "./SectionHeading.astro";
 import SignalTopology from "./SignalTopology.astro";
 
 interface Props {
+  lang: Locale;
   profile: SiteContent["profile"];
   content: SiteContent["contact"];
 }
 
-const { profile, content } = Astro.props;
+const { lang, profile, content } = Astro.props;
 ---
 
 <div class="mx-auto max-w-6xl px-5 py-18 sm:px-6 sm:py-24">
@@ -33,6 +35,12 @@ const { profile, content } = Astro.props;
     <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-white/10 pt-5">
       <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" class="signal-hover inline-flex min-h-9 items-center rounded-md px-2 text-sm font-medium text-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">{content.linkedinLabel}<span aria-hidden="true" class="ml-1">↗</span><span class="sr-only"> ({content.newTabLabel})</span></a>
       <a href={profile.github} target="_blank" rel="noopener noreferrer" class="signal-hover inline-flex min-h-9 items-center rounded-md px-2 text-sm font-medium text-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">{content.githubLabel}<span aria-hidden="true" class="ml-1">↗</span><span class="sr-only"> ({content.newTabLabel})</span></a>
+      {TALKS_ENABLED && (
+        <>
+          <a href={`/${lang}/talks`} class="signal-hover inline-flex min-h-9 items-center rounded-md px-2 text-sm font-medium text-emerald-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">{lang === "es" ? "Charlas" : "Talks"}<span aria-hidden="true" class="ml-1">→</span></a>
+          <a href={SLIDES_HUB_URL} target="_blank" rel="noopener noreferrer" class="signal-hover inline-flex min-h-9 items-center rounded-md px-2 text-sm font-medium text-slate-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">{lang === "es" ? "Diapositivas" : "Slides"}<span aria-hidden="true" class="ml-1">↗</span><span class="sr-only"> ({content.newTabLabel})</span></a>
+        </>
+      )}
     </div>
     </div>
   </div>

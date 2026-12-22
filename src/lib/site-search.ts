@@ -22,7 +22,7 @@ const equivalentWords = [
   ["project", "projects", "proyecto", "proyectos"], ["experience", "experiencia"],
   ["skill", "skills", "competencia", "competencias", "habilidad", "habilidades"],
   ["education", "training", "formacion"], ["contact", "contacto"],
-  ["talk", "talks", "charla", "charlas", "ponencia", "ponencias", "speaking", "slides", "diapositivas"],
+  ["talk", "talks", "charla", "charlas", "ponencia", "ponencias", "ponente", "speaker", "speaking", "taller", "talleres", "workshop", "workshops", "divulgacion", "slides", "diapositivas"],
   ["cv", "curriculum", "resume"],
 ];
 const aliases = new Map(equivalentWords.flatMap((words) => words.map((word) => [word, words[0]] as const)));

@@ -482,14 +482,20 @@ export const TALKS_COPY = {
     eyebrow: "Divulgación técnica",
     homeTitle: "Charlas",
     homeDescription:
-      "También comparto lo que aprendo en sesiones prácticas con demos reales para estudiantes y equipos técnicos.",
+      "Imparto charlas técnicas prácticas con demos en directo sobre cultura DevOps, CI/CD, Kubernetes y trabajo con agentes de IA, pensadas para centros formativos, comunidades y equipos de ingeniería.",
     pageHeading: "Charlas y ponencias",
     pageIntro:
-      "Selección de charlas técnicas que he impartido: contenido práctico, arquitectura clara y demos en directo pensadas para que las ideas se entiendan y se puedan aplicar.",
+      "Además de mi trabajo diario en DevOps, imparto charlas técnicas prácticas: explico cultura DevOps, CI/CD, contenedores y trabajo con agentes de IA con arquitectura clara y demos ejecutables en directo.",
     speakingProfileEyebrow: "Enfoque como ponente",
     speakingProfileTitle: "Sesiones prácticas, visuales y sin relleno",
     speakingProfileText:
       "Adapto cada ponencia al nivel del público —desde ciclos formativos y universidad hasta equipos de ingeniería— combinando fundamentos sólidos con ejemplos ejecutables en directo.",
+    speakingFormatsLabel: "Cómo son las sesiones",
+    speakingFormats: [
+      "Ponencias y talleres técnicos (1–2 h)",
+      "Demos en directo y repositorios reproducibles",
+      "FP Superior, universidad, comunidades y equipos",
+    ],
     speakingTopicsLabel: "Temáticas habituales",
     speakingTopics: [
       "Cultura DevOps y CI/CD",
@@ -503,6 +509,7 @@ export const TALKS_COPY = {
     inviteShortLabel: "¿Buscas una charla técnica?",
     slidesHubLabel: "Diapositivas y PDFs en slides.javierjimenez.dev",
     slidesHubAction: "Ir a slides.javierjimenez.dev",
+    slidesHubShort: "Diapositivas",
     backToTalksLabel: "Volver a charlas",
     eventDetailsLabel: "Datos de la sesión",
     dateLabel: "Fecha",
@@ -531,6 +538,8 @@ export const TALKS_COPY = {
     ctaSecondary: "Ir a contacto",
     ctaMailSubject: "Propuesta de charla técnica",
     cvHeading: "Charlas y ponencias",
+    cvDescription:
+      "Imparto charlas técnicas con demos en directo sobre cultura DevOps, CI/CD, Kubernetes y agentes de IA para centros formativos, comunidades y equipos técnicos.",
     cvLinkLabel: "Ver todas las charlas",
   },
   en: {
@@ -540,14 +549,20 @@ export const TALKS_COPY = {
     eyebrow: "Technical speaking",
     homeTitle: "Talks",
     homeDescription:
-      "I also share what I build and learn through practical sessions with live demos for students and engineering teams.",
+      "I deliver practical technical talks with live demos on DevOps culture, CI/CD, Kubernetes and working with AI agents, tailored for vocational programs, communities and engineering teams.",
     pageHeading: "Talks & speaking",
     pageIntro:
-      "A curated selection of technical talks I have delivered: clear architecture, honest lessons and live demos designed to make engineering concepts tangible.",
+      "Alongside my day-to-day DevOps work, I deliver practical technical talks covering DevOps culture, CI/CD, containers and working with AI agents—combining clear architecture with runnable live demos.",
     speakingProfileEyebrow: "Speaking approach",
     speakingProfileTitle: "Practical, visual sessions with live demos",
     speakingProfileText:
       "I tailor each talk to the audience—from vocational programs and universities to engineering teams—combining solid fundamentals with runnable live examples.",
+    speakingFormatsLabel: "Session format",
+    speakingFormats: [
+      "Technical talks & workshops (1–2 h)",
+      "Live demos & reproducible examples",
+      "Vocational schools, universities, communities & teams",
+    ],
     speakingTopicsLabel: "Core topics",
     speakingTopics: [
       "DevOps culture & CI/CD",
@@ -561,6 +576,7 @@ export const TALKS_COPY = {
     inviteShortLabel: "Looking for a technical talk?",
     slidesHubLabel: "Slides & PDFs on slides.javierjimenez.dev",
     slidesHubAction: "Open slides.javierjimenez.dev",
+    slidesHubShort: "Slides",
     backToTalksLabel: "Back to talks",
     eventDetailsLabel: "Session details",
     dateLabel: "Date",
@@ -589,6 +605,8 @@ export const TALKS_COPY = {
     ctaSecondary: "Go to contact",
     ctaMailSubject: "Technical talk inquiry",
     cvHeading: "Speaking & talks",
+    cvDescription:
+      "I deliver practical technical talks with live demos on DevOps culture, CI/CD, Kubernetes and AI agents for vocational programs, communities and engineering teams.",
     cvLinkLabel: "View all talks",
   },
 } as const;

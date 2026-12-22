@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { chromium } from "playwright";
 const base = process.env.PORTFOLIO_URL ?? "http://127.0.0.1:4321";
-const ids = ["experience", "skills", "projects", "education"];
+const ids = ["experience", "skills", "projects", "education", "talks"];
 
 test("mobile and tablet contents stay compact without sacrificing touch targets", async () => {
   const browser = await chromium.launch({ headless: true, args: ["--no-proxy-server"] });
@@ -13,9 +13,9 @@ test("mobile and tablet contents stay compact without sacrificing touch targets"
       await page.evaluate(() => document.fonts.ready);
       const index = page.locator("[data-cv-index]:visible");
       const bounds = await index.boundingBox();
-      assert.ok(bounds.height <= (width < 640 ? 125 : 60), `${lang} ${view || "/full"} ${width}: index should be compact, got ${bounds.height}px`);
+      assert.ok(bounds.height <= (width < 320 ? 165 : width < 640 ? 125 : 60), `${lang} ${view || "/full"} ${width}: index should be compact, got ${bounds.height}px`);
       const links = await index.locator("a").all();
-      assert.equal(links.length, 4);
+      assert.equal(links.length, 5);
       const boxes = await Promise.all(links.map((link) => link.boundingBox()));
       for (const box of boxes) {
         assert.ok(box.width >= 44 && box.height >= 44, `${lang} ${width}: touch target ${JSON.stringify(box)}`);
@@ -80,7 +80,7 @@ test("CV index highlights the selected section even when compact sections share 
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
     await page.goto(`${base}/es/cv/compact`, { waitUntil: "networkidle" });
     const index = page.locator("[data-cv-index]:visible");
-    for (const section of ["experience", "skills", "experience", "projects", "education"]) {
+    for (const section of ["experience", "skills", "experience", "projects", "education", "talks"]) {
       const link = index.locator(`a[data-cv-index-section='${section}']`);
       await link.click();
       await page.waitForTimeout(100);

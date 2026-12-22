@@ -126,6 +126,9 @@ const desktopNavLinks = navLinks.filter((link) => link.href !== `${homePrefix}#h
         <span>© {new Date().getFullYear()} {content.profile.name}</span>
         <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
           {pathSuffix !== "/cv" && <span class="font-mono">{content.footer}</span>}
+          {TALKS_ENABLED && (
+            <a href={`/${lang}/talks`} class="nav-link inline-flex min-h-11 items-center rounded font-medium text-slate-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">{content.nav.talks}</a>
+          )}
           <a href={`/${lang}#contact`} class="nav-link inline-flex min-h-11 items-center rounded font-medium text-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">{content.nav.contact}</a>
         </div>
       </div>

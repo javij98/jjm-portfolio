@@ -111,8 +111,13 @@ function talks(lang: Locale, site: URL): string[] {
   return [
     heading(2, copy.pageHeading),
     inline(copy.pageIntro),
+    heading(3, copy.speakingProfileTitle),
+    inline(copy.speakingProfileText),
+    field(copy.speakingTopicsLabel, copy.speakingTopics.join(", ")),
+    list([...copy.speakingFormats]),
     link(copy.slidesHubLabel, SLIDES_HUB_URL, site),
     ...published.flatMap((talk) => talkParts(talk, lang, site, 3)),
+    inline(copy.ctaText),
   ];
 }
 
@@ -289,7 +294,7 @@ export function llmsIndex(site: URL): string {
     `${inline(profile.direction)}. Based in ${inline(profile.location)}.`,
     "The links below provide the published portfolio as plain Markdown, including full project descriptions and work examples. Skill levels, case status and the distinction between estimated and documented impact are included in the content.",
     heading(2, "Complete profile"),
-    `- ${link("English profile", "/en/index.md", site)}: Experience, all projects, work examples, skills, education, contact and published articles.\n- ${link("Perfil en español", "/es/index.md", site)}: The same complete portfolio in Spanish.\n- ${link("Complete English content", "/llms-full.txt", site)}: Single-file plain-text export.`,
+    `- ${link("English profile", "/en/index.md", site)}: Experience, all projects, work examples, skills, education, technical talks, contact and published articles.\n- ${link("Perfil en español", "/es/index.md", site)}: The same complete portfolio in Spanish.\n- ${link("Complete English content", "/llms-full.txt", site)}: Single-file plain-text export.`,
     heading(2, "CV"),
     `- ${link("CV in English", "/en/cv.md", site)}: Complete professional profile without blog articles.\n- ${link("CV en español", "/es/cv.md", site)}: Perfil profesional completo sin artículos del blog.`,
     heading(2, "Projects"),

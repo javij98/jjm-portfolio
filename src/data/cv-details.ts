@@ -3,7 +3,7 @@ import type { Locale } from "../i18n/content";
 /** CV-specific text shared by the visual CV and Markdown exports. */
 export const CV_DETAILS = {
   es: {
-    summary: "Ingeniero DevOps con más de cuatro años de experiencia técnica, especializado en automatización de infraestructura, orquestación de contenedores y optimización de CI/CD. Mi trayectoria en desarrollo full-stack ayuda a conectar las necesidades de desarrollo y operaciones. Trabajo con observabilidad, eficiencia operativa e integraciones con APIs, agentes de IA, flujos n8n y webhooks.",
+    summary: "Ingeniero DevOps con más de cuatro años de experiencia técnica, especializado en automatización de infraestructura, orquestación de contenedores y optimización de CI/CD. Mi trayectoria en desarrollo full-stack ayuda a conectar las necesidades de desarrollo y operaciones. Trabajo con observabilidad, eficiencia operativa e integraciones con APIs, agentes de IA, flujos n8n y webhooks, y también imparto charlas técnicas prácticas con demos en directo.",
     krimdaDates: "jul. 2025–actualidad",
     capgeminiDates: "feb. 2021–jul. 2025",
     capgeminiLocation: "Valencia, España · Híbrido",
@@ -23,7 +23,7 @@ export const CV_DETAILS = {
     cloudSkills: "OVHcloud · AWS (en desarrollo) · Terraform (en desarrollo)",
   },
   en: {
-    summary: "DevOps Engineer with more than four years of technical experience, focused on infrastructure automation, container orchestration and CI/CD optimisation. My full-stack development background helps me connect development and operations needs. I work with observability, operational efficiency, and integrations through APIs, AI agents, n8n workflows and webhooks.",
+    summary: "DevOps Engineer with more than four years of technical experience, focused on infrastructure automation, container orchestration and CI/CD optimisation. My full-stack development background helps me connect development and operations needs. I work with observability, operational efficiency, and integrations through APIs, AI agents, n8n workflows and webhooks, and I also deliver practical technical talks with live demos.",
     krimdaDates: "Jul 2025–present",
     capgeminiDates: "Feb 2021–Jul 2025",
     capgeminiLocation: "Valencia, Spain · Hybrid",
