@@ -221,7 +221,7 @@ export const SITE_ES: SiteContent = {
     title: "Sobre mí",
     paragraphs: [
       "Soy Javier, ingeniero DevOps en Murcia. Empecé desarrollando aplicaciones y acabé interesándome por todo lo que permite entregarlas y operarlas con confianza: pipelines, contenedores, observabilidad y automatización.",
-      "Me gusta entender el sistema completo, investigar problemas difíciles y transformar tareas repetitivas en procesos más claros. Fuera del trabajo construyo productos propios, exploro cómo aplicar la IA al trabajo de ingeniería y también imparto charlas técnicas con demos en directo sobre cultura DevOps, CI/CD y agentes de IA.",
+      "Me gusta entender el sistema completo, investigar problemas difíciles y transformar tareas repetitivas en procesos más claros. Fuera del trabajo construyo productos propios, exploro cómo aplicar la IA a la ingeniería y disfruto dando charlas técnicas con demos en directo para compartir lo que aprendo y contagiar curiosidad.",
     ],
     asideLabel: "Fuera del trabajo",
     asideTitle: "Curiosidad también lejos de la pantalla",
@@ -684,7 +684,7 @@ export const SITE_EN: SiteContent = {
     title: "About me",
     paragraphs: [
       "I'm Javier, a DevOps Engineer based in Murcia. I started out building applications and became interested in everything that makes them reliable to deliver and operate: pipelines, containers, observability and automation.",
-      "I like understanding the whole system, investigating difficult problems and turning repetitive tasks into clearer processes. Outside work I build personal products, explore how AI can support engineering work and deliver practical technical talks with live demos on DevOps culture, CI/CD and AI agents.",
+      "I like understanding the whole system, investigating difficult problems and turning repetitive tasks into clearer processes. Outside work I build personal products, explore how AI can support engineering work and enjoy giving technical talks with live demos to share what I learn and spark curiosity.",
     ],
     asideLabel: "Away from the keyboard",
     asideTitle: "Curiosity beyond the screen",

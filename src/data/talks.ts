@@ -90,10 +90,10 @@ export const TALKS: Talk[] = [
         title: "Cultura DevOps",
         subtitle: "De «en mi máquina funciona» a entregar software fiable en equipo.",
         summary:
-          "Recorrido práctico por la cultura DevOps, cómo colaboran Desarrollo y Sistemas, qué ocurre dentro de un pipeline moderno de CI/CD y cómo encajan Agile y Scrum en equipos reales.",
+          "Empezamos por ese clásico «en mi máquina funciona» que todos hemos vivido y vamos tirando del hilo: cómo nació DevOps para acercar a Desarrollo y Sistemas, qué ocurre de verdad cuando haces un git push en un pipeline moderno y cómo encajan Agile y Scrum en un equipo que entrega software sin miedo.",
         overview: [
-          "Impartida como primera sesión de una jornada técnica doble para alumnado de FP Superior de Desarrollo de Aplicaciones Multiplataforma (DAM) y Administración de Sistemas (ASIR). El objetivo fue desmitificar DevOps más allá de las herramientas y mostrar por qué la cultura, la automatización y la calidad medible cambian la forma de entregar software.",
-          "La sesión combinó conceptos claros sin barreras innecesarias con un pipeline CI/CD real en directo, conectando pruebas automáticas, puertas de calidad, seguridad Shift-Left, contenedores y despliegues con Helm en Kubernetes.",
+          "Esta charla nació para quitarle el aura misteriosa a la palabra «DevOps» delante de alumnado de FP Superior (DAM y ASIR). En lugar de empezar soltando una lista interminable de herramientas, arrancamos por un problema que cualquiera reconoce al instante: el muro entre quien escribe el código y quien tiene que mantenerlo vivo en producción.",
+          "A partir de ahí vamos adentrándonos paso a paso: primero entendemos la cultura (CALMS) y el ciclo completo, después abrimos el capó de un pipeline real de CI/CD con contenedores, pruebas, calidad, seguridad y Kubernetes, y lo bajamos a tierra con una demo en directo donde rompemos código a propósito para ver cómo la automatización frena el fallo antes de producción. Cerramos hablando de trabajar en equipo con Agile y Scrum y de cómo seguir aprendiendo sin agobiarse al dar el salto al mundo laboral.",
         ],
         event: {
           dateLabel: "14 de diciembre de 2026",
@@ -168,10 +168,10 @@ export const TALKS: Talk[] = [
         title: "DevOps Culture",
         subtitle: "From \"it works on my machine\" to shipping reliable software as a team.",
         summary:
-          "A practical walkthrough of DevOps culture, how Development and Operations collaborate, what happens inside a modern CI/CD pipeline, and how Agile and Scrum fit real engineering teams.",
+          "We start from the classic \"it works on my machine\" moment everyone knows and pull the thread from there: how DevOps brings Development and Operations together, what actually happens after a git push in a modern pipeline, and how Agile and Scrum help teams ship without fear.",
         overview: [
-          "Delivered as the first half of a double technical session for Higher Vocational Training cohorts in Multiplatform Application Development (DAM) and IT Systems Administration (ASIR). The goal was to explain DevOps beyond buzzwords and show how culture, automation and measurable quality reshape software delivery.",
-          "The session paired clear visual models with a live CI/CD pipeline demo connecting automated tests, quality gates, Shift-Left security, containers and Helm deployments to Kubernetes.",
+          "This talk was built to take the mystery out of the word \"DevOps\" for Higher Vocational Training students in Software Development (DAM) and IT Systems (ASIR). Instead of opening with a wall of buzzwords and tool logos, we start with a frustration everyone immediately recognizes: the gap between writing code and keeping it alive in production.",
+          "From there we build up step by step—first the culture (CALMS) and the full delivery loop, then opening the hood of a real CI/CD pipeline with containers, tests, quality gates, security and Kubernetes, and finally running a live demo where we break code on purpose to watch automation catch it before release. We wrap up with Agile, Scrum and practical ideas for staying curious and growing as a junior engineer.",
         ],
         event: {
           dateLabel: "December 14, 2026",
@@ -263,10 +263,10 @@ export const TALKS: Talk[] = [
         subtitle:
           "De copiar y pegar en el navegador a diseñar entornos con memoria, especificaciones y sensores donde la IA trabaja contigo.",
         summary:
-          "Sesión práctica sobre qué diferencia un chat web de un agente local, por qué fallan los LLMs sin contexto ni verificación y cómo el diseño del harness transforma la fiabilidad con demos reproducibles.",
+          "Todos hemos probado a pedirle código a una IA en el navegador, pero ¿qué pasa cuando entra de verdad en tu repositorio? Vamos descubriendo paso a paso cómo funciona un agente por dentro, por qué a veces se pierde y cómo diseñar un entorno con memoria, tests y frenos para pasar de improvisar a construir en serio.",
         overview: [
-          "Segunda ponencia de la jornada para los mismos grupos de FP Superior (DAM y ASIR), centrada en bajar los agentes de IA a ingeniería concreta. Partiendo de experimentos personales y demos reproducibles, muestra por qué el mismo modelo produce resultados muy distintos según el entorno que construimos a su alrededor.",
-          "Conecta directamente con la charla de Cultura DevOps: los mismos fundamentos que ayudan a un equipo humano —especificaciones claras, tests automáticos, linters, memoria trazable y frenos de seguridad— son exactamente los sensores que necesita un agente para no improvisar.",
+          "Esta segunda sesión de la jornada con los mismos grupos de DAM y ASIR nació directamente de mis propias pruebas cacharreando con agentes de IA en proyectos personales. Arrancamos con una pregunta muy cotidiana —¿en qué se diferencia chatear con una IA en la web de trabajar con un agente local?— y vamos abriendo la caja negra pieza a pieza para entender qué hay realmente detrás.",
+          "Sin humo ni promesas vacías, nos metemos en los límites reales de los LLMs (amnesia, alucinaciones y Context Rot) y vemos en directo qué cambia cuando pasas de un prompt suelto a rodear al modelo de especificaciones claras, TDD y verificadores en disco. Es la continuación natural de Cultura DevOps: descubres que aprender buenas bases de ingeniería no queda obsoleto con la IA, sino que multiplica las ganas —y la capacidad— de crear cosas increíbles.",
         ],
         event: {
           dateLabel: "14 de diciembre de 2026",
@@ -360,10 +360,10 @@ export const TALKS: Talk[] = [
         subtitle:
           "From copy-pasting in the browser to designing environments with memory, specs and sensors where AI works alongside you.",
         summary:
-          "A hands-on session on what separates web chat from a local coding agent, why LLMs fail without context or verification, and how harness design improves reliability through reproducible demos.",
+          "Everyone has tried asking a browser chat for code, but what happens when AI actually steps inside your repository? We explore step by step how an agent works under the hood, why it sometimes goes off track, and how memory, tests and guardrails turn guesswork into real engineering.",
         overview: [
-          "Delivered as the second session of the day for the same Higher Vocational Training cohorts (DAM and ASIR), focused on grounding AI agents in concrete software engineering practice. Built from personal experimentation and reproducible local demos, it illustrates why the exact same model behaves very differently depending on the environment around it.",
-          "It connects directly back to the DevOps Culture talk: the same engineering foundations that help human teams—clear specs, automated tests, linters, traceable state and operational guardrails—are the exact sensors an agent needs to stop guessing.",
+          "This follow-up session with the same DAM and ASIR cohorts grew straight out of my own hands-on tinkering with AI agents on personal projects. We kick off with an everyday question—what really separates chatting with AI in a browser from working alongside a local agent?—and open the black box piece by piece.",
+          "Skipping the hype, we dig into real LLM constraints (amnesia, hallucinations and Context Rot) and compare live what happens when you move from a loose prompt to clear specs, TDD and real checks on disk. It picks up right where DevOps Culture leaves off: discovering that strong engineering fundamentals don't get replaced by AI—they amplify what you can learn and build.",
         ],
         event: {
           dateLabel: "December 14, 2026",
@@ -479,22 +479,22 @@ export const TALKS_COPY = {
     pageTitle: "Charlas",
     pageDescription:
       "Ponencias técnicas y sesiones prácticas con demos en directo sobre cultura DevOps, CI/CD, Kubernetes y agentes de IA.",
-    eyebrow: "Divulgación técnica",
+    eyebrow: "Divulgación y comunidad",
     homeTitle: "Charlas",
     homeDescription:
-      "Imparto charlas técnicas prácticas con demos en directo sobre cultura DevOps, CI/CD, Kubernetes y trabajo con agentes de IA, pensadas para centros formativos, comunidades y equipos de ingeniería.",
+      "Disfruto muchísimo compartiendo lo que aprendo. Doy charlas cercanas y muy visuales sobre DevOps, CI/CD, Kubernetes y agentes de IA: empezamos por problemas reales, vamos profundizando paso a paso y lo vemos todo funcionando en directo para despertar curiosidad y ganas de probar cosas nuevas.",
     pageHeading: "Charlas y ponencias",
     pageIntro:
-      "Además de mi trabajo diario en DevOps, imparto charlas técnicas prácticas: explico cultura DevOps, CI/CD, contenedores y trabajo con agentes de IA con arquitectura clara y demos ejecutables en directo.",
-    speakingProfileEyebrow: "Enfoque como ponente",
-    speakingProfileTitle: "Sesiones prácticas, visuales y sin relleno",
+      "Me encanta compartir lo que voy aprendiendo en el día a día y hacer accesibles temas que desde fuera pueden intimidar un poco. En cada charla empezamos por el «por qué», vamos conectando ideas paso a paso con ejemplos visuales y terminamos viendo cómo funciona todo en directo en la terminal. La meta es sencilla: pasarlo bien aprendiendo y salir con ganas de cacharrear.",
+    speakingProfileEyebrow: "Por qué doy charlas",
+    speakingProfileTitle: "Aprender juntos, entender el porqué y ver las cosas funcionar",
     speakingProfileText:
-      "Adapto cada ponencia al nivel del público —desde ciclos formativos y universidad hasta equipos de ingeniería— combinando fundamentos sólidos con ejemplos ejecutables en directo.",
-    speakingFormatsLabel: "Cómo son las sesiones",
+      "Cuando te asomas a una tecnología nueva, lo que más ayuda no es que te suelten una lista fría de herramientas, sino que alguien te cuente cómo encajan de verdad. Por eso planteo cada charla como un viaje: arrancamos desde un problema que cualquiera reconoce, vamos profundizando poco a poco sin dejar a nadie atrás y lo bajamos a tierra con demos en directo donde incluso rompemos cosas adrede para ver qué pasa.",
+    speakingFormatsLabel: "Qué te vas a encontrar",
     speakingFormats: [
-      "Ponencias y talleres técnicos (1–2 h)",
-      "Demos en directo y repositorios reproducibles",
-      "FP Superior, universidad, comunidades y equipos",
+      "Charlas cercanas y muy visuales (1–2 h) con espacio para preguntar y debatir",
+      "Demos reales en directo donde se ve el código, los fallos y cómo se arreglan",
+      "Sesiones adaptadas a FP, universidad, comunidades o equipos con ganas de aprender",
     ],
     speakingTopicsLabel: "Temáticas habituales",
     speakingTopics: [
@@ -530,38 +530,38 @@ export const TALKS_COPY = {
     downloadAction: "Ver PDF",
     repoAction: "Ver repositorio de demos",
     moreTalksHeading: "Otras charlas",
-    ctaEyebrow: "Ponencias y talleres",
-    ctaTitle: "¿Buscas una charla técnica para tu centro, comunidad o equipo?",
+    ctaEyebrow: "¿Montamos una sesión?",
+    ctaTitle: "¿Te apetece llevar una de estas charlas a tu centro, comunidad o equipo?",
     ctaText:
-      "Si te encaja alguna de estas temáticas —o necesitas adaptar una sesión práctica de DevOps, CI/CD o trabajo con agentes de IA a tu audiencia— escríbeme y lo vemos.",
+      "Si estás organizando una jornada en tu instituto, universidad, comunidad o equipo y te gustaría una sesión cercana sobre DevOps, CI/CD o trabajo con agentes de IA con demos en directo, escríbeme y le damos forma juntos.",
     ctaPrimary: "Proponer una charla",
     ctaSecondary: "Ir a contacto",
     ctaMailSubject: "Propuesta de charla técnica",
     cvHeading: "Charlas y ponencias",
     cvDescription:
-      "Imparto charlas técnicas con demos en directo sobre cultura DevOps, CI/CD, Kubernetes y agentes de IA para centros formativos, comunidades y equipos técnicos.",
+      "Me encanta compartir lo que aprendo: doy charlas cercanas y prácticas con demos en directo sobre cultura DevOps, CI/CD, Kubernetes y agentes de IA para estudiantes, comunidades y equipos.",
     cvLinkLabel: "Ver todas las charlas",
   },
   en: {
     pageTitle: "Talks",
     pageDescription:
       "Technical talks and hands-on sessions with live demos covering DevOps culture, CI/CD, Kubernetes and AI agents.",
-    eyebrow: "Technical speaking",
+    eyebrow: "Speaking & community",
     homeTitle: "Talks",
     homeDescription:
-      "I deliver practical technical talks with live demos on DevOps culture, CI/CD, Kubernetes and working with AI agents, tailored for vocational programs, communities and engineering teams.",
+      "I genuinely enjoy sharing what I learn. I give approachable, visual talks on DevOps, CI/CD, Kubernetes and AI agents—starting from everyday problems, digging in step by step and running everything live to spark curiosity and make you want to try it yourself.",
     pageHeading: "Talks & speaking",
     pageIntro:
-      "Alongside my day-to-day DevOps work, I deliver practical technical talks covering DevOps culture, CI/CD, containers and working with AI agents—combining clear architecture with runnable live demos.",
-    speakingProfileEyebrow: "Speaking approach",
-    speakingProfileTitle: "Practical, visual sessions with live demos",
+      "I love sharing what I pick up in my day-to-day work and making topics that can look intimidating from the outside feel approachable. Every talk starts with the \"why\", connects the dots step by step with clear visuals, and ends with everything running live in the terminal—so you leave energized to explore and build on your own.",
+    speakingProfileEyebrow: "Why I give talks",
+    speakingProfileTitle: "Learning together, understanding the why and seeing it work live",
     speakingProfileText:
-      "I tailor each talk to the audience—from vocational programs and universities to engineering teams—combining solid fundamentals with runnable live examples.",
-    speakingFormatsLabel: "Session format",
+      "When you're stepping into a new topic, a dry list of tools rarely helps—what clicks is seeing how the pieces actually fit together. That's why I shape each session like a journey: we start from a problem anyone can relate to, go deeper layer by layer without losing anyone, and ground it all in live demos where we even break things on purpose to watch what happens.",
+    speakingFormatsLabel: "What to expect",
     speakingFormats: [
-      "Technical talks & workshops (1–2 h)",
-      "Live demos & reproducible examples",
-      "Vocational schools, universities, communities & teams",
+      "Friendly, visual sessions (1–2 h) with room for questions and conversation",
+      "Real live demos showing the code, real failures and how to fix them",
+      "Tailored for vocational schools, universities, communities or curious teams",
     ],
     speakingTopicsLabel: "Core topics",
     speakingTopics: [
@@ -597,16 +597,16 @@ export const TALKS_COPY = {
     downloadAction: "View PDF",
     repoAction: "View demo repository",
     moreTalksHeading: "More talks",
-    ctaEyebrow: "Talks & workshops",
-    ctaTitle: "Looking for a technical talk for your school, community or team?",
+    ctaEyebrow: "Let's plan a session",
+    ctaTitle: "Want to bring one of these talks to your school, community or team?",
     ctaText:
-      "If any of these topics fits your audience—or you want to tailor a practical session on DevOps, CI/CD or working with AI agents—feel free to reach out.",
+      "If you're putting together an event for students, a local community or an engineering team and want an approachable session on DevOps, CI/CD or working with AI agents with live demos, drop me a note and let's shape it together.",
     ctaPrimary: "Request a talk",
     ctaSecondary: "Go to contact",
     ctaMailSubject: "Technical talk inquiry",
     cvHeading: "Speaking & talks",
     cvDescription:
-      "I deliver practical technical talks with live demos on DevOps culture, CI/CD, Kubernetes and AI agents for vocational programs, communities and engineering teams.",
+      "I love sharing what I learn: I give approachable, hands-on technical talks with live demos on DevOps culture, CI/CD, Kubernetes and AI agents for students, communities and teams.",
     cvLinkLabel: "View all talks",
   },
 } as const;
