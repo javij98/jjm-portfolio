@@ -88,6 +88,8 @@ test("CV views, Markdown exports, and search include talks cleanly", async () =>
         await page.goto(`${base}/${lang}${suffix}`, { waitUntil: "networkidle" });
         const link = page.locator(`a[href="/${lang}/talks/cultura-devops"]:visible`).first();
         assert.equal(await link.count(), 1, `${lang}${suffix}: CV should link to talks`);
+        const indexLink = page.locator(`[data-cv-index]:visible a[data-cv-index-section="talks"]`);
+        assert.equal(await indexLink.count(), 1, `${lang}${suffix}: CV 'On this page' menu must include talks`);
       }
 
       for (const path of [`/${lang}/index.md`, `/${lang}/cv.md`, `/${lang}/talks/index.md`, `/${lang}/talks/agentes-ia-harness-engineering.md`]) {
@@ -101,6 +103,9 @@ test("CV views, Markdown exports, and search include talks cleanly", async () =>
       }
 
       await page.goto(`${base}/${lang}`, { waitUntil: "networkidle" });
+      assert.match(await page.locator("#about").textContent(), lang === "es" ? /charlas técnicas/i : /technical talks/i);
+      assert.match(await page.locator("#contact").textContent(), lang === "es" ? /charla técnica/i : /technical talk/i);
+      assert.equal(await page.locator(`footer a[href="/${lang}/talks"]`).count(), 1, `${lang}: footer should link to talks`);
       await page.getByRole("button", { name: lang === "es" ? "Comandos" : "Commands" }).click();
       const input = page.getByRole("combobox");
       await input.fill("CALMS");

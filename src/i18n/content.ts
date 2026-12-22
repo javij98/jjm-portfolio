@@ -221,7 +221,7 @@ export const SITE_ES: SiteContent = {
     title: "Sobre mí",
     paragraphs: [
       "Soy Javier, ingeniero DevOps en Murcia. Empecé desarrollando aplicaciones y acabé interesándome por todo lo que permite entregarlas y operarlas con confianza: pipelines, contenedores, observabilidad y automatización.",
-      "Me gusta entender el sistema completo, investigar problemas difíciles y transformar tareas repetitivas en procesos más claros. Fuera del trabajo construyo productos propios y exploro cómo aplicar la IA al trabajo de ingeniería.",
+      "Me gusta entender el sistema completo, investigar problemas difíciles y transformar tareas repetitivas en procesos más claros. Fuera del trabajo construyo productos propios, exploro cómo aplicar la IA a la ingeniería y disfruto dando charlas técnicas con demos en directo para compartir lo que aprendo y contagiar curiosidad.",
     ],
     asideLabel: "Fuera del trabajo",
     asideTitle: "Curiosidad también lejos de la pantalla",
@@ -626,7 +626,7 @@ export const SITE_ES: SiteContent = {
     eyebrow: "Hablemos",
     title: "Contacto",
     description:
-      "Si buscas a alguien para trabajar en CI/CD, Kubernetes, Infraestructura, IA, Integración y automatización, me encantará conversar.",
+      "Si buscas a alguien para trabajar en CI/CD, Kubernetes, infraestructura, IA y automatización —o quieres proponer una charla técnica o taller práctico—, me encantará conversar.",
     statement: "Construyamos una entrega más clara, automatizada y fiable.",
     emailLabel: "Escribirme un email",
     copyLabel: "Copiar dirección",
@@ -684,7 +684,7 @@ export const SITE_EN: SiteContent = {
     title: "About me",
     paragraphs: [
       "I'm Javier, a DevOps Engineer based in Murcia. I started out building applications and became interested in everything that makes them reliable to deliver and operate: pipelines, containers, observability and automation.",
-      "I like understanding the whole system, investigating difficult problems and turning repetitive tasks into clearer processes. Outside work I build personal products and explore how AI can support engineering work.",
+      "I like understanding the whole system, investigating difficult problems and turning repetitive tasks into clearer processes. Outside work I build personal products, explore how AI can support engineering work and enjoy giving technical talks with live demos to share what I learn and spark curiosity.",
     ],
     asideLabel: "Away from the keyboard",
     asideTitle: "Curiosity beyond the screen",
@@ -1089,7 +1089,7 @@ export const SITE_EN: SiteContent = {
     eyebrow: "Let's talk",
     title: "Contact",
     description:
-      "If you’re looking for someone to work on CI/CD, Kubernetes, infrastructure, AI, integration, and automation, I’d love to connect.",
+      "If you’re looking for someone to work on CI/CD, Kubernetes, infrastructure, AI and automation—or want to invite me for a technical talk or practical workshop—I’d love to connect.",
     statement: "Let’s make delivery clearer, more automated and more reliable.",
     emailLabel: "Send me an email",
     copyLabel: "Copy address",

@@ -1,5 +1,6 @@
 ---
 import type { Locale, SiteContent } from "../i18n/content";
+import { TALKS_ENABLED } from "../config/site";
 interface Props {
   lang: Locale;
   view: "full" | "compact";
@@ -7,7 +8,14 @@ interface Props {
   placement: "inline" | "sidebar";
 }
 const { lang, view, content, placement } = Astro.props;
-const sections = (["experience", "skills", "projects", "education"] as const).map((id) => ({ id, label: content[id] }));
+const sectionIds = [
+  "experience",
+  "skills",
+  "projects",
+  "education",
+  ...(TALKS_ENABLED ? (["talks"] as const) : []),
+] as const;
+const sections = sectionIds.map((id) => ({ id, label: content[id] }));
 const label = lang === "es" ? "En esta página" : "On this page";
 ---
 
@@ -22,7 +30,9 @@ const label = lang === "es" ? "En esta página" : "On this page";
 
 <script>
   const indexes = [...document.querySelectorAll<HTMLElement>("[data-cv-index]")];
-  const sections = ["experience", "skills", "projects", "education"];
+  const sections = [...new Set(
+    indexes.flatMap((index) => [...index.querySelectorAll<HTMLAnchorElement>("[data-cv-index-section]")].map((link) => link.dataset.cvIndexSection ?? "")),
+  )].filter(Boolean);
   let scheduled = false;
   let preferred = window.location.hash.slice(1).replace(/^compact-/, "");
   const update = () => {
@@ -44,7 +54,8 @@ const label = lang === "es" ? "En esta página" : "On this page";
     const nearest = candidates.filter(({ top }) => Math.abs(top - nearestTop) < 2);
     let current = nearest.find(({ id }) => id === preferred)?.id ?? nearest[0]?.id;
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
-      current = locations.filter(({ top }) => top < window.innerHeight).at(-1)?.id ?? current;
+      const visible = locations.filter(({ top, bottom }) => top < window.innerHeight && bottom > header);
+      current = visible.find(({ id }) => id === preferred)?.id ?? visible.at(-1)?.id ?? current;
     }
     indexes.forEach((index) => index.querySelectorAll<HTMLAnchorElement>("[data-cv-index-section]").forEach((link) => {
       const id = link.dataset.cvIndexSection ?? "";

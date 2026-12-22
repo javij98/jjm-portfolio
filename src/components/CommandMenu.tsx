@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import type { Locale } from "../i18n/content";
 import { buildSearchIndex, excerpt, normalize, scoreEntry, type SearchEntry } from "../lib/site-search";
+import { SLIDES_HUB_URL } from "../config/site";
 import { cvEmailHref } from "../lib/cv-actions";
 
 interface Props {
@@ -115,12 +116,13 @@ export default function CommandMenu({ lang, email, linkedin, githubHref, blogEna
     { label: labels.items[3], keywords: "experience experiencia career", icon: Briefcase, action: () => navigateCvSection("experience") },
     { label: labels.items[4], keywords: "skills competencias stack", icon: Layers3, action: () => navigateCvSection("skills") },
     { label: labels.items[5], keywords: "education formacion", icon: GraduationCap, action: () => navigateCvSection("education") },
-    ...(talksEnabled ? [{ label: isSpanish ? "Charlas" : "Talks", keywords: "talks charlas ponencias speaking slides", icon: Presentation, action: () => window.location.assign(`/${lang}/talks`) }] : []),
+    ...(talksEnabled ? [{ label: isSpanish ? "Charlas" : "Talks", keywords: "talks charlas ponencias ponente speaking talleres workshops slides", icon: Presentation, action: () => window.location.assign(`/${lang}/talks`) }] : []),
     ...(blogEnabled ? [{ label: "Blog", keywords: "blog articles notas posts", icon: BookOpen, action: () => window.location.assign(`/${lang}/blog`) }] : []),
     { label: "CV", keywords: "cv curriculum resume", icon: FileText, action: () => window.location.assign(`/${lang}/cv`) },
     { label: labels.items[6], keywords: "contact contacto", icon: Mail, action: () => navigate("contact") },
   ];
   const links: MenuItem[] = [
+    ...(talksEnabled ? [{ label: isSpanish ? "Ver presentaciones y PDFs" : "View presentations & PDFs", keywords: "slides diapositivas presentaciones pdf charlas talks", icon: Presentation, action: () => window.open(SLIDES_HUB_URL, "_blank", "noopener,noreferrer") }] : []),
     { label: labels.items[7], keywords: "github code", icon: Github, action: () => window.open(githubHref, "_blank", "noopener,noreferrer") },
     { label: labels.items[8], keywords: "linkedin social", icon: Linkedin, action: () => window.open(linkedin, "_blank", "noopener,noreferrer") },
     { label: labels.items[9], keywords: "email mail", icon: Mail, action: () => window.location.assign(`mailto:${email}`) },
