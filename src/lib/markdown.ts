@@ -212,8 +212,6 @@ export function portfolioMarkdown(lang: Locale, site: URL, options: { includeBlo
     heading(2, contact.title),
     inline(contact.description),
     inline(contact.statement),
-    heading(3, contact.topicsHeading),
-    list(contact.topics.filter((topic) => topic.id !== "talk" || TALKS_ENABLED).map((topic) => `${topic.title}: ${topic.summary}`)),
     `- ${link(profile.email, `mailto:${profile.email}`, site)}\n- ${link(contact.linkedinLabel, profile.linkedin, site)}\n- ${link(contact.githubLabel, profile.github, site)}`,
   ]);
 }

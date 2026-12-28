@@ -60,7 +60,6 @@ test("contact section degrades cleanly without JavaScript", async () => {
       assert.match(await contact.textContent(), /contact@javierjimenez\.dev/);
       assert.equal(await contact.locator("[data-contact-topics]").isVisible(), false, "no inactive topic picker without JS");
       assert.equal(await contact.locator("[data-copy-email]").isVisible(), false, "no inactive copy button without JS");
-      assert.equal(await contact.locator("[data-webmail-hint]").isVisible(), false, "webmail copy hint stays hidden without JS");
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
       await page.close();
     }
@@ -69,7 +68,7 @@ test("contact section degrades cleanly without JavaScript", async () => {
   }
 });
 
-test("topic presets update mailto subject, support keyboard focus, and preselect from talks CTA", async () => {
+test("topic tabs update mailto subject, stay quiet on open mode, and preselect from talks CTA", async () => {
   const browser = await chromium.launch({ headless: true, args: ["--no-proxy-server"] });
   try {
     for (const lang of ["es", "en"]) {
@@ -77,21 +76,24 @@ test("topic presets update mailto subject, support keyboard focus, and preselect
       await page.goto(`${base}/${lang}#contact`, { waitUntil: "networkidle" });
 
       const mailto = page.locator("#contact [data-contact-mailto]");
-      const preview = page.locator("#contact [data-contact-subject-value]");
+      const previewBox = page.locator("#contact [data-contact-subject-preview]");
+      const previewValue = page.locator("#contact [data-contact-subject-value]");
       assert.equal(await mailto.getAttribute("href"), "mailto:contact@javierjimenez.dev");
+      assert.equal(await previewBox.isVisible(), false, "subject line stays hidden in default open mode");
 
       const devopsBtn = page.locator('#contact [data-contact-topic="devops"]');
       await devopsBtn.click();
       assert.equal(await devopsBtn.getAttribute("aria-pressed"), "true");
+      assert.equal(await previewBox.isVisible(), true);
       assert.equal(
         await devopsBtn.evaluate((el) => el === document.activeElement),
         false,
-        "pointer click should release focus on topic pill",
+        "pointer click should release focus on topic tab",
       );
       const devopsHref = await mailto.getAttribute("href");
       assert.ok(devopsHref?.startsWith("mailto:contact@javierjimenez.dev?subject="), devopsHref);
       assert.equal(devopsHref.includes("+"), false, "mailto encoding should use %20 instead of +");
-      assert.match(await preview.textContent(), /DevOps \/ Platform/);
+      assert.match(await previewValue.textContent(), /DevOps \/ Platform/);
 
       // Keyboard activation preserves focus
       const talkBtn = page.locator('#contact [data-contact-topic="talk"]');
@@ -101,20 +103,22 @@ test("topic presets update mailto subject, support keyboard focus, and preselect
       assert.equal(
         await talkBtn.evaluate((el) => el === document.activeElement),
         true,
-        "keyboard activation should keep focus on topic pill",
+        "keyboard activation should keep focus on topic tab",
       );
 
-      // Reset to general clears preset query string
+      // Reset to general hides subject preview and restores base mailto
       await page.locator('#contact [data-contact-topic="general"]').click();
       assert.equal(await mailto.getAttribute("href"), "mailto:contact@javierjimenez.dev");
+      assert.equal(await previewBox.isVisible(), false);
 
       // Navigating from /talks secondary CTA preselects the talk topic
       await page.goto(`${base}/${lang}/talks`, { waitUntil: "networkidle" });
       await page.locator(`#speaking-cta a[href="/${lang}?topic=talk#contact"]`).click();
       await page.waitForURL(`**/${lang}?topic=talk#contact`);
       assert.equal(await page.locator('#contact [data-contact-topic="talk"]').getAttribute("aria-pressed"), "true");
+      assert.equal(await previewBox.isVisible(), true);
       assert.match(
-        (await page.locator("#contact [data-contact-subject-value]").textContent()) ?? "",
+        (await previewValue.textContent()) ?? "",
         lang === "es" ? /charla técnica/i : /technical talk/i,
       );
 
@@ -149,17 +153,5 @@ test("copy address button writes email to clipboard and announces status", async
     }
   } finally {
     await browser.close();
-  }
-});
-
-test("Markdown exports include the structured contact topics consistently", async () => {
-  for (const [lang, expectedHeading] of [["es", "### Sobre qué podemos hablar"], ["en", "### What we can talk about"]]) {
-    for (const path of [`/${lang}/index.md`, `/${lang}/cv.md`]) {
-      const response = await fetch(`${base}${path}`);
-      assert.equal(response.status, 200, path);
-      const md = await response.text();
-      assert.ok(md.includes(expectedHeading), `${path}: missing ${expectedHeading}`);
-      assert.match(md, /mailto:contact@javierjimenez\.dev/, path);
-    }
   }
 });

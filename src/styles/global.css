@@ -78,34 +78,24 @@ html.motion-ready [data-reveal] {
 .gallery-filters[hidden],
 .gallery-card[hidden],
 [data-contact-topics][hidden],
+[data-contact-subject-preview][hidden],
 [data-copy-email][hidden],
-[data-webmail-hint][hidden],
 [data-copy-icon][hidden] { display: none !important; }
 .contact-topic {
-  display: inline-flex;
   min-height: 2.5rem;
-  width: 100%;
-  align-items: center;
-  justify-content: flex-start;
-  border: 1px solid rgba(255, 255, 255, .14);
-  border-radius: .5rem;
-  padding: .4rem .75rem;
-  background: rgba(15, 23, 42, .55);
-  color: #cbd5e1;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  padding: .45rem .65rem;
+  color: #94a3b8;
   font-family: var(--font-mono);
-  font-size: .72rem;
-  line-height: 1.25;
-  text-align: left;
+  font-size: .75rem;
+  line-height: 1.2;
   cursor: pointer;
-  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+  transition: color 180ms ease, border-color 180ms ease;
 }
-.contact-topic:hover { border-color: rgba(103, 232, 249, .48); color: #fff; }
-.contact-topic[aria-pressed="true"] {
-  border-color: rgba(52, 211, 153, .72);
-  background: rgba(52, 211, 153, .13);
-  color: #a7f3d0;
-}
-.contact-topic:focus-visible { outline: 2px solid #67e8f9; outline-offset: 2px; }
+.contact-topic:hover, .contact-topic:focus-visible { color: #e2e8f0; }
+.contact-topic[aria-pressed="true"] { border-bottom-color: #34d399; color: #fff; }
+.contact-topic:focus-visible { outline: 2px solid #67e8f9; outline-offset: 2px; border-radius: .25rem; }
 .gallery-filter {
   min-height: 2.75rem;
   border-bottom: 1px solid transparent;
