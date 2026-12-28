@@ -1,6 +1,5 @@
 ---
 import type { Locale, SiteContent } from "../../i18n/content";
-import BrandJ from "../BrandJ.astro";
 import Icon from "../Icon.astro";
 import SignalTopology from "./SignalTopology.astro";
 
@@ -19,8 +18,8 @@ const { lang, profile, hero } = Astro.props;
   <div class="relative mx-auto max-w-6xl px-5 pb-14 pt-8 sm:px-6 sm:pb-24 sm:pt-20 lg:pt-24">
     <div class="relative z-10" data-reveal>
       <p class="font-mono text-xs font-medium uppercase tracking-[0.2em] text-emerald-300">{hero.eyebrow}</p>
-      <h1 class="mt-3 whitespace-nowrap text-[clamp(1.375rem,7.4vw,2.5rem)] font-bold leading-[1.05] tracking-tight text-white sm:mt-4 sm:text-[clamp(2.5rem,5.2vw,4.8rem)]">
-        <span class="sr-only">{profile.name.slice(0, 1)}</span><BrandJ id="hero-j-trace" variant="wordmark" class="mr-[0.03em] inline-block h-[0.92em] w-auto align-[-0.13em] drop-shadow-[0_0_16px_rgba(52,211,153,0.2)]" /><span>{profile.name.slice(1)}</span>
+      <h1 class="mt-3 whitespace-nowrap text-[clamp(1.625rem,8.2vw,2.5rem)] font-bold leading-[1.05] tracking-tight text-white sm:mt-4 sm:text-[clamp(2.5rem,5.2vw,4.8rem)]">
+        {profile.name}
       </h1>
     </div>
     <div class="mt-3 grid items-center gap-5 sm:mt-6 sm:gap-7 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
