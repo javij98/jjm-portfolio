@@ -130,10 +130,13 @@ const mailtoHref = `mailto:${content.profile.email}?subject=${encodeURIComponent
 
     <section class="mt-12 border-t border-white/10 pt-10" aria-labelledby="talk-agenda">
       <h2 id="talk-agenda" class="font-mono text-xs uppercase tracking-[0.18em] text-emerald-300">{copy.agendaHeading}</h2>
-      <ol class="mt-6 space-y-5 border-l border-emerald-400/35 pl-5 sm:pl-6">
-        {data.agenda.map((item) => (
-          <li class="relative">
-            <span class="absolute -left-[25px] top-2 h-2 w-2 rounded-full bg-emerald-300 sm:-left-[29px]" aria-hidden="true"></span>
+      <ol class="mt-6">
+        {data.agenda.map((item, index) => (
+          <li class:list={["relative pl-6 sm:pl-7", index < data.agenda.length - 1 && "pb-6"]}>
+            {index < data.agenda.length - 1 && (
+              <span class="absolute bottom-[-8px] left-[3.5px] top-[8px] w-px bg-emerald-400/35" aria-hidden="true"></span>
+            )}
+            <span class="absolute left-0 top-[4px] z-10 h-2 w-2 rounded-full bg-emerald-300" aria-hidden="true"></span>
             <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-cyan-300">{item.block}</p>
             <h3 class="mt-1 text-lg font-semibold text-white">{item.title}</h3>
             <p class="mt-2 text-sm leading-7 text-slate-300">{item.summary}</p>

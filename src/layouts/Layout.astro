@@ -1,6 +1,5 @@
 ---
 import "../styles/global.css";
-import BrandJ from "../components/BrandJ.astro";
 import Icon from "../components/Icon.astro";
 import LanguagePicker from "../components/LanguagePicker.astro";
 import ModePicker from "../components/ModePicker.astro";
@@ -105,14 +104,10 @@ const cvFilename = lang === "es" ? "JavierJimenezMolina_cv_es.pdf" : "JavierJime
     <a href="#main-content" class="sr-only rounded-md bg-emerald-300 px-4 py-2 text-slate-950 focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100]">{lang === "es" ? "Saltar al contenido" : "Skip to content"}</a>
     <header class="sticky top-0 z-50 border-b border-white/10 bg-slate-950/90 backdrop-blur-xl">
       <nav data-main-nav class="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-2 px-2 min-[375px]:px-3 sm:gap-3 sm:px-6" aria-label={lang === "es" ? "Navegación principal" : "Main navigation"}>
-        <a href={`${homePrefix}#hero`} aria-label={content.profile.name} class="group flex min-h-9 shrink-0 items-center rounded-md text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
-          <BrandJ id="brand-j-mobile" variant="icon" class="h-9 w-9 transition-transform duration-200 group-hover:scale-[1.04] sm:hidden" />
-          <span class="hidden whitespace-nowrap font-sans text-[18px] font-bold leading-none tracking-tight sm:inline-block 2xl:hidden">
-            <span class="sr-only">J</span><BrandJ id="brand-j-sm" variant="wordmark" class="mr-[0.04em] inline-block h-[0.96em] w-auto align-[-0.14em] transition-transform duration-200 group-hover:scale-[1.04]" /><span>avier</span>
-          </span>
-          <span class="hidden whitespace-nowrap font-sans text-[17px] font-bold leading-none tracking-tight 2xl:inline-block">
-            <span class="sr-only">J</span><BrandJ id="brand-j-2xl" variant="wordmark" class="mr-[0.04em] inline-block h-[0.96em] w-auto align-[-0.14em] transition-transform duration-200 group-hover:scale-[1.04]" /><span>avier Jiménez Molina</span>
-          </span>
+        <a href={`${homePrefix}#hero`} aria-label={content.profile.name} class="flex shrink-0 items-center gap-2.5 rounded-md font-mono text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
+          <img src="/favicon.svg" alt="" width="36" height="36" class="h-9 w-9" aria-hidden="true" />
+          <span class="hidden 2xl:inline">Javier Jiménez Molina</span>
+          <span class="hidden sm:inline 2xl:hidden">Javier J.</span>
         </a>
 
         <div class="hidden shrink-0 items-center gap-0 lg:flex 2xl:gap-1">

@@ -286,7 +286,7 @@ html.project-dialog-open { overflow: hidden; }
   [data-main-nav] { display: grid; grid-template-columns: 1fr; gap: .25rem; padding-block: .5rem; }
   [data-main-nav] > div:last-child { justify-self: end; }
   section[id] { scroll-margin-top: 6rem; }
-  #hero h1 { font-size: clamp(1.125rem, 6.8vw, 1.5rem); }
+  #hero h1 { font-size: clamp(1.25rem, 7.5vw, 1.625rem); }
 }
 
 /* Reserve search bar space on tablet and desktop so header controls stay fixed. */
