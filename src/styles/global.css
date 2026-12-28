@@ -286,14 +286,15 @@ html.project-dialog-open { overflow: hidden; }
   [data-main-nav] { display: grid; grid-template-columns: 1fr; gap: .25rem; padding-block: .5rem; }
   [data-main-nav] > div:last-child { justify-self: end; }
   section[id] { scroll-margin-top: 6rem; }
-  #hero h1 { font-size: clamp(1.25rem, 7.5vw, 1.625rem); }
+  #hero h1 { font-size: clamp(1.125rem, 6.8vw, 1.5rem); }
 }
 
-/* Reserve expansion space on tablet and desktop so navigation stays clickable. */
+/* Reserve search bar space on tablet and desktop so header controls stay fixed. */
 .search-trigger-slot { display: flex; flex: none; }
 @media (min-width: 560px) { .search-trigger-slot { width: 160px; justify-content: flex-end; } }
 @media (min-width: 768px) { .search-trigger-slot { width: 200px; } }
-@media (min-width: 1024px) { .search-trigger-slot { width: 96px; } }
+@media (min-width: 1024px) { .search-trigger-slot { width: 184px; } }
+@media (min-width: 1280px) { .search-trigger-slot { width: 216px; } }
 
 .search-discovery-expansion {
   --search-expanded-width: 160px;
@@ -322,12 +323,8 @@ html.project-dialog-open { overflow: hidden; }
   .search-discovery-expansion { --search-expanded-width: 160px; left: auto; right: -1px; }
 }
 @media (min-width: 768px) { .search-discovery-expansion { --search-expanded-width: 200px; } }
-@media (min-width: 1024px) { .search-discovery-expansion { --search-expanded-width: 96px; } }
+@media (min-width: 1024px) { .search-discovery-expansion { display: none !important; } }
 .search-expansion-short { display: none; }
-@media (min-width: 1024px) {
-  .search-expansion-long { display: none; }
-  .search-expansion-short { display: inline; }
-}
 @keyframes search-discovery {
   0%, 100% { width: calc(100% + 2px); }
   15%, 75% { width: max(calc(100% + 2px), var(--search-expanded-width)); }

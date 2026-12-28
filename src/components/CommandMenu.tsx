@@ -62,6 +62,7 @@ export default function CommandMenu({
   const [entries, setEntries] = useState<SearchEntry[]>([]);
   const [indexState, setIndexState] = useState<"idle" | "loading" | "ready" | "partial">("idle");
   const [showHint, setShowHint] = useState(false);
+  const [shortcutLabel, setShortcutLabel] = useState("Ctrl + K");
   const [copiedEmail, setCopiedEmail] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -91,6 +92,7 @@ export default function CommandMenu({
         switchToHuman: isCv ? "Volver al CV visual (Human)" : "Volver a la web visual (Human)",
         hint: "Busca en la web",
         shortHint: "Buscar",
+        desktopPlaceholder: "Buscar…",
         close: "Cerrar",
         sections: ["Secciones", "Enlaces", "Idioma y modo"],
         items: ["Inicio", "Sobre mí", "Proyectos", "Experiencia", "Competencias", "Formación", "Contacto", "GitHub", "LinkedIn", "Enviar email", "Español", "English"],
@@ -114,6 +116,7 @@ export default function CommandMenu({
         switchToHuman: isCv ? "Switch to visual CV (Human)" : "Switch to visual site (Human)",
         hint: "Search the site",
         shortHint: "Search",
+        desktopPlaceholder: "Search…",
         close: "Close",
         sections: ["Sections", "Links", "Language & mode"],
         items: ["Home", "About", "Projects", "Experience", "Skills", "Education", "Contact", "GitHub", "LinkedIn", "Send email", "Español", "English"],
@@ -225,6 +228,13 @@ export default function CommandMenu({
     }));
 
   useEffect(() => {
+    if (/Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent)) {
+      setShortcutLabel("⌘ K");
+    }
+  }, []);
+
+  useEffect(() => {
+    if (window.matchMedia("(min-width: 1024px)").matches) return;
     const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
     const sameOriginReferrer = document.referrer && new URL(document.referrer).origin === window.location.origin;
     if (navigation?.type !== "reload" && (navigation?.type === "back_forward" || sameOriginReferrer)) return;
@@ -324,11 +334,16 @@ export default function CommandMenu({
         }}
         aria-label={labels.trigger}
         aria-expanded={open}
-        className="signal-hover inline-flex h-9 shrink-0 items-center whitespace-nowrap gap-2 rounded-md border border-white/15 bg-slate-900/60 px-2.5 text-xs text-slate-200 focus-visible:outline-2 focus-visible:outline-cyan-300"
+        className="signal-hover inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-md border border-white/15 bg-slate-900/60 px-2.5 text-xs text-slate-200 focus-visible:outline-2 focus-visible:outline-cyan-300 lg:w-full lg:justify-between lg:bg-slate-900/75 lg:px-3"
       >
-        <Search className="h-4 w-4 text-cyan-300" aria-hidden="true" />
-        <span className="hidden md:inline lg:hidden">{labels.trigger}</span>
-        <kbd className="hidden shrink-0 whitespace-nowrap font-mono text-[10px] text-slate-400 md:inline lg:hidden">⌘/Ctrl K</kbd>
+        <span className="inline-flex min-w-0 items-center gap-2">
+          <Search className="h-4 w-4 shrink-0 text-cyan-300" aria-hidden="true" />
+          <span className="hidden md:inline lg:hidden">{labels.trigger}</span>
+          <span className="hidden truncate text-slate-400 lg:inline">{labels.desktopPlaceholder}</span>
+        </span>
+        <kbd className="hidden shrink-0 whitespace-nowrap font-mono text-[10px] text-slate-400 md:inline lg:rounded lg:border lg:border-white/12 lg:bg-white/[0.04] lg:px-1.5 lg:py-0.5 lg:leading-none lg:text-slate-300">
+          {shortcutLabel}
+        </kbd>
         {showHint && <span data-search-expansion aria-hidden="true" className="search-discovery-expansion"><Search className="h-4 w-4 shrink-0 text-cyan-300" /><span className="search-expansion-label"><span className="search-expansion-long">{labels.hint}</span><span className="search-expansion-short">{labels.shortHint}</span></span></span>}
       </button>
 

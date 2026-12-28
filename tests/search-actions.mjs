@@ -91,10 +91,10 @@ test("controlled Spanish-English terms find content and show a relevant excerpt"
   } finally { await browser.close(); }
 });
 
-test("search control expands inline again after reload and then contracts", async () => {
+test("search control expands inline again after reload and then contracts on mobile and tablet", async () => {
   const browser = await launch();
   try {
-    for (const width of [320, 1280]) {
+    for (const width of [320, 768]) {
       const page = await browser.newPage({ viewport: { width, height: 740 }, reducedMotion: "no-preference" });
       page.setDefaultTimeout(5000);
       await page.goto(`${baseUrl}/es`, { waitUntil: "networkidle" });
@@ -106,12 +106,35 @@ test("search control expands inline again after reload and then contracts", asyn
         await page.waitForTimeout(900);
         const box = await expansion.boundingBox();
         const trigger = await button.boundingBox();
-        assert.ok(box.width > trigger.width + 20, "control visibly expands");
-        assert.ok(Math.abs(box.y - trigger.y) <= 2, "message is inline with icon, not below it");
-        assert.ok(box.x >= 0 && box.x + box.width <= width, "expanded control fits viewport");
+        assert.ok(box.width > trigger.width + 20, `${width}px: control visibly expands`);
+        assert.ok(Math.abs(box.y - trigger.y) <= 2, `${width}px: message is inline with icon, not below it`);
+        assert.ok(box.x >= 0 && box.x + box.width <= width, `${width}px: expanded control fits viewport`);
       }
       await page.locator("[data-search-expansion]").waitFor({ state: "detached", timeout: 8000 });
       await page.close();
+    }
+  } finally { await browser.close(); }
+});
+
+test("desktop search bar stays permanently expanded with placeholder and Ctrl + K hint", async () => {
+  const browser = await launch();
+  try {
+    for (const lang of ["es", "en"]) {
+      for (const width of [1024, 1280, 1536]) {
+        const page = await browser.newPage({ viewport: { width, height: 740 }, reducedMotion: "no-preference" });
+        page.setDefaultTimeout(5000);
+        await page.goto(`${baseUrl}/${lang}`, { waitUntil: "networkidle" });
+        const button = page.getByRole("button", { name: lang === "es" ? "Comandos" : "Commands" });
+        const box = await button.boundingBox();
+        assert.ok(box.width >= 165, `${lang} ${width}px: desktop search bar should stay permanently expanded (got ${box.width}px)`);
+        assert.equal(await button.locator("[data-search-expansion]").count(), 0, `${lang} ${width}px: desktop should not mount temporary expansion overlay`);
+        await button.getByText(lang === "es" ? "Buscar…" : "Search…", { exact: true }).waitFor({ state: "visible" });
+        const kbdText = (await button.locator("kbd").textContent())?.trim();
+        assert.match(kbdText, /^(Ctrl \+ K|⌘ K)$/, `${lang} ${width}px: unexpected shortcut hint ${kbdText}`);
+        await button.click();
+        await page.getByRole("dialog", { name: lang === "es" ? "Navegación rápida" : "Quick navigation" }).waitFor();
+        await page.close();
+      }
     }
   } finally { await browser.close(); }
 });
@@ -133,10 +156,10 @@ test("expanded search respects reduced motion on each page load", async () => {
 test("clicking the expanded search label opens the command menu", async () => {
   const browser = await launch();
   try {
-    for (const width of [320, 1280]) {
+    for (const width of [320, 768]) {
       const page = await browser.newPage({ viewport: { width, height: 740 }, reducedMotion: "reduce" });
       await page.goto(`${baseUrl}/es`, { waitUntil: "networkidle" });
-      await page.locator("[data-search-expansion]").getByText(width < 1024 ? "Busca en la web" : "Buscar", { exact: true }).click();
+      await page.locator("[data-search-expansion]").getByText("Busca en la web", { exact: true }).click();
       await page.getByRole("dialog", { name: "Navegación rápida" }).waitFor();
       await page.close();
     }
@@ -158,12 +181,12 @@ test("search discovery replays on reload but not on internal navigation", async 
   const browser = await launch();
   try {
     for (const lang of ["es", "en"]) {
-      const page = await browser.newPage({ viewport: { width: 1280, height: 740 }, reducedMotion: "reduce" });
+      const page = await browser.newPage({ viewport: { width: 768, height: 740 }, reducedMotion: "reduce" });
       page.setDefaultTimeout(5000);
       await page.goto(`${baseUrl}/${lang}`, { waitUntil: "networkidle" });
       await page.locator("[data-search-expansion]").waitFor({ state: "visible" });
-      const cvLink = page.locator(`header a[href='/${lang}/cv']`).first();
-      await cvLink.focus();
+      await page.locator("[data-mobile-nav] summary").click();
+      const cvLink = page.locator(`[data-mobile-nav] a[href='/${lang}/cv']`).first();
       await cvLink.click();
       await page.waitForURL(`**/${lang}/cv`);
       await page.getByRole("button", { name: lang === "es" ? "Comandos" : "Commands" }).waitFor();
@@ -177,7 +200,8 @@ test("search discovery replays on reload but not on internal navigation", async 
       assert.equal(await page.locator("[data-search-expansion]").count(), 0, `${lang}: forward navigation must not replay the hint`);
       await page.reload({ waitUntil: "networkidle" });
       await page.locator("[data-search-expansion]").waitFor({ state: "visible" });
-      await page.locator(`header a[href='/${lang}#contact']`).first().click();
+      await page.locator("[data-mobile-nav] summary").click();
+      await page.locator(`[data-mobile-nav] a[href='/${lang}#contact']`).first().click();
       await page.waitForURL(`**/${lang}#contact`);
       await page.getByRole("button", { name: lang === "es" ? "Comandos" : "Commands" }).waitFor();
       await page.waitForTimeout(250);
