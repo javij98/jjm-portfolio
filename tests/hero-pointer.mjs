@@ -12,10 +12,15 @@ test("full mobile name fits on one line and terminal starts in the first view", 
       await page.goto(`${baseUrl}/es`, { waitUntil: "domcontentloaded" });
       await page.evaluate(() => document.fonts.ready);
       const result = await page.locator("#hero h1").evaluate((heading) => {
+        const visibleText = heading.querySelector("span:not(.sr-only)") ?? heading;
         const range = document.createRange();
-        range.selectNodeContents(heading);
+        range.selectNodeContents(visibleText);
+        const rect = heading.getBoundingClientRect();
+        const lineHeight = parseFloat(getComputedStyle(heading).lineHeight);
         return {
           lines: range.getClientRects().length,
+          singleVisualLine: rect.height <= lineHeight * 1.35,
+          fitsWidth: heading.scrollWidth <= heading.clientWidth + 1,
           title: heading.textContent?.trim(),
           overflow: document.documentElement.scrollWidth > innerWidth,
           terminalTop: document.querySelector("#hero [data-terminal]").getBoundingClientRect().top,
@@ -23,6 +28,8 @@ test("full mobile name fits on one line and terminal starts in the first view", 
       });
       assert.equal(result.title, "Javier Jiménez Molina");
       assert.equal(result.lines, 1, `${width}px: name should be one line`);
+      assert.equal(result.singleVisualLine, true, `${width}px: heading must render on a single visual line`);
+      assert.equal(result.fitsWidth, true, `${width}px: heading must fit within its container`);
       assert.equal(result.overflow, false, `${width}px: no horizontal overflow`);
       assert.ok(result.terminalTop < 900, `${width}px: terminal should begin in first view (${result.terminalTop})`);
       await page.close();

@@ -61,6 +61,9 @@ test("metadata, robots, sitemap and Markdown all identify the official domain", 
           assert.equal(await page.locator(`head link[hreflang="${alternate}"]`).getAttribute("href"), `${origin}/${alternate}${suffix === "/llm" ? "" : suffix}`);
         }
         assert.equal(await page.locator('meta[property="og:url"]').getAttribute("content"), canonical);
+        assert.equal(await page.locator('meta[property="og:image"]').getAttribute("content"), `${origin}/og-image.jpg`);
+        assert.equal(await page.locator('meta[name="twitter:card"]').getAttribute("content"), "summary_large_image");
+        assert.equal(await page.locator('meta[name="twitter:image"]').getAttribute("content"), `${origin}/og-image.jpg`);
         for (const href of await page.locator("head link[href]").evaluateAll((links) => links.map((link) => link.getAttribute("href")))) {
           if (href.startsWith("https://")) assert.equal(new URL(href).origin, origin, href);
         }

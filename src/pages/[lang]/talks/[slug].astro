@@ -55,7 +55,7 @@ const mailtoHref = `mailto:${content.profile.email}?subject=${encodeURIComponent
 
       <dl
         aria-label={copy.eventDetailsLabel}
-        class="mt-6 grid gap-4 rounded-2xl border border-white/10 bg-slate-900/50 p-5 sm:grid-cols-2 sm:p-6 lg:grid-cols-3"
+        class="mt-6 grid gap-x-6 gap-y-4 border-y border-white/10 py-5 sm:grid-cols-2 lg:grid-cols-3"
       >
         <div>
           <dt class="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">{copy.dateLabel}</dt>
@@ -118,9 +118,9 @@ const mailtoHref = `mailto:${content.profile.email}?subject=${encodeURIComponent
 
     <section class="mt-12 border-t border-white/10 pt-10" aria-labelledby="talk-highlights">
       <h2 id="talk-highlights" class="font-mono text-xs uppercase tracking-[0.18em] text-emerald-300">{copy.highlightsHeading}</h2>
-      <ul class="mt-5 grid gap-4 sm:grid-cols-2">
+      <ul class="mt-5 grid gap-x-8 gap-y-4 sm:grid-cols-2">
         {data.highlights.map((item) => (
-          <li class="flex gap-3 rounded-xl border border-white/10 bg-slate-900/35 p-4 text-sm leading-6 text-slate-200">
+          <li class="flex gap-3 text-sm leading-6 text-slate-200">
             <span aria-hidden="true" class="shrink-0 font-mono text-emerald-300">→</span>
             <span>{item}</span>
           </li>
@@ -150,7 +150,7 @@ const mailtoHref = `mailto:${content.profile.email}?subject=${encodeURIComponent
             <h3 class="text-base font-semibold text-white sm:text-lg">{demo.title}</h3>
             <p class="mt-2.5 text-sm leading-7 text-slate-300">{demo.summary}</p>
             {demo.evidence && (
-              <p class="mt-4 rounded-lg border border-emerald-300/20 bg-emerald-300/5 px-4 py-3 text-sm leading-6 text-emerald-100">
+              <p class="mt-4 border-l-2 border-emerald-300/55 pl-4 text-sm leading-6 text-emerald-100">
                 {demo.evidence}
               </p>
             )}
@@ -185,9 +185,9 @@ const mailtoHref = `mailto:${content.profile.email}?subject=${encodeURIComponent
 
     <section class="mt-12 border-t border-white/10 pt-10" aria-labelledby="talk-topics">
       <h2 id="talk-topics" class="font-mono text-xs uppercase tracking-[0.18em] text-emerald-300">{copy.topicsHeading}</h2>
-      <ul class="mt-4 flex flex-wrap gap-2">
+      <ul class="mt-4 flex flex-wrap gap-x-4 gap-y-2">
         {data.topics.map((topic) => (
-          <li class="rounded-md border border-cyan-300/20 bg-cyan-300/5 px-2.5 py-1 font-mono text-xs text-cyan-100">{topic}</li>
+          <li class="border-b border-cyan-400/40 pb-1 font-mono text-xs text-cyan-100">{topic}</li>
         ))}
       </ul>
     </section>
