@@ -648,7 +648,7 @@ export const SITE_ES: SiteContent = {
     title: "Contacto",
     description:
       "Si buscas a alguien para trabajar en CI/CD, Kubernetes, infraestructura, IA y automatización —o quieres proponer una charla técnica o taller práctico—, me encantará conversar.",
-    statement: "Construyamos una entrega más clara, automatizada y fiable.",
+    statement: "¿Tienes una oportunidad, una charla o un proyecto en mente?",
     topicsHeading: "Sobre qué podemos hablar",
     panelTitle: "contacto / canal directo",
     directEmailLabel: "Correo directo",
@@ -1148,7 +1148,7 @@ export const SITE_EN: SiteContent = {
     title: "Contact",
     description:
       "If you’re looking for someone to work on CI/CD, Kubernetes, infrastructure, AI and automation—or want to invite me for a technical talk or practical workshop—I’d love to connect.",
-    statement: "Let’s make delivery clearer, more automated and more reliable.",
+    statement: "Have a role, a talk, or a project in mind?",
     topicsHeading: "What we can talk about",
     panelTitle: "contact / direct channel",
     directEmailLabel: "Direct email",
