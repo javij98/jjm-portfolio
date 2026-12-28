@@ -47,6 +47,15 @@ export interface WorkExample {
   };
 }
 
+export interface ContactTopic {
+  id: "devops" | "talk" | "project";
+  shortLabel: string;
+  title: string;
+  summary: string;
+  subject: string;
+  body: string;
+}
+
 export interface SiteContent {
   profile: {
     name: string;
@@ -157,13 +166,25 @@ export interface SiteContent {
     title: string;
     description: string;
     statement: string;
+    topicsHeading: string;
+    panelTitle: string;
+    directEmailLabel: string;
+    webmailHint: string;
+    topicPickerLabel: string;
+    generalTopicLabel: string;
+    subjectPreviewLabel: string;
+    defaultSubjectHint: string;
     emailLabel: string;
     copyLabel: string;
     copiedLabel: string;
     copyError: string;
+    channelsLabel: string;
+    locationMeta: string;
+    languagesMeta: string;
     linkedinLabel: string;
     githubLabel: string;
     newTabLabel: string;
+    topics: ContactTopic[];
   };
   footer: string;
 }
@@ -628,13 +649,50 @@ export const SITE_ES: SiteContent = {
     description:
       "Si buscas a alguien para trabajar en CI/CD, Kubernetes, infraestructura, IA y automatización —o quieres proponer una charla técnica o taller práctico—, me encantará conversar.",
     statement: "Construyamos una entrega más clara, automatizada y fiable.",
+    topicsHeading: "Sobre qué podemos hablar",
+    panelTitle: "contacto / canal directo",
+    directEmailLabel: "Correo directo",
+    webmailHint: "Si usas correo web, copia la dirección en un clic y pégala en tu bandeja.",
+    topicPickerLabel: "Preparar asunto del correo",
+    generalTopicLabel: "Libre",
+    subjectPreviewLabel: "Asunto",
+    defaultSubjectHint: "Sin asunto predefinido — escribe libremente",
     emailLabel: "Escribirme un email",
     copyLabel: "Copiar dirección",
     copiedLabel: "Dirección copiada",
     copyError: "No se pudo copiar. Puedes usar el enlace de email.",
+    channelsLabel: "Otros canales",
+    locationMeta: "Murcia, España · CET / CEST",
+    languagesMeta: "Español · English",
     linkedinLabel: "LinkedIn",
     githubLabel: "GitHub",
     newTabLabel: "se abre en una pestaña nueva",
+    topics: [
+      {
+        id: "devops",
+        shortLabel: "DevOps / Platform",
+        title: "Oportunidades DevOps y Platform",
+        summary: "CI/CD, Kubernetes, contenedores, Linux, observabilidad y automatización.",
+        subject: "Contacto desde javierjimenez.dev — DevOps / Platform",
+        body: "Hola Javier,\n\nTe escribo para comentarte una oportunidad o reto relacionado con DevOps / Platform:\n\n",
+      },
+      {
+        id: "talk",
+        shortLabel: "Charla o taller",
+        title: "Charlas técnicas y talleres",
+        summary: "Sesiones prácticas con demos en directo sobre cultura DevOps, CI/CD o agentes de IA y harness engineering.",
+        subject: "Propuesta de charla técnica o taller",
+        body: "Hola Javier,\n\nNos gustaría proponerte una charla técnica o taller:\n- Evento / centro:\n- Fecha aproximada:\n- Público y temática:\n\n",
+      },
+      {
+        id: "project",
+        shortLabel: "Proyecto / Consulta",
+        title: "Proyectos y conversación técnica",
+        summary: "Intercambio de ideas, dudas sobre algún proyecto publicado o colaboración técnica.",
+        subject: "Consulta técnica — javierjimenez.dev",
+        body: "Hola Javier,\n\nTe escribo a raíz de tu portfolio:\n\n",
+      },
+    ],
   },
   footer: "DevOps Engineer · Murcia, España",
 };
@@ -1091,13 +1149,50 @@ export const SITE_EN: SiteContent = {
     description:
       "If you’re looking for someone to work on CI/CD, Kubernetes, infrastructure, AI and automation—or want to invite me for a technical talk or practical workshop—I’d love to connect.",
     statement: "Let’s make delivery clearer, more automated and more reliable.",
+    topicsHeading: "What we can talk about",
+    panelTitle: "contact / direct channel",
+    directEmailLabel: "Direct email",
+    webmailHint: "Using webmail? Copy the address in one click and paste it into your inbox.",
+    topicPickerLabel: "Prepare email subject",
+    generalTopicLabel: "Open",
+    subjectPreviewLabel: "Subject",
+    defaultSubjectHint: "No preset subject — write freely",
     emailLabel: "Send me an email",
     copyLabel: "Copy address",
     copiedLabel: "Address copied",
     copyError: "Could not copy. You can use the email link.",
+    channelsLabel: "Other channels",
+    locationMeta: "Murcia, Spain · CET / CEST",
+    languagesMeta: "Spanish · English",
     linkedinLabel: "LinkedIn",
     githubLabel: "GitHub",
     newTabLabel: "opens in a new tab",
+    topics: [
+      {
+        id: "devops",
+        shortLabel: "DevOps / Platform",
+        title: "DevOps & Platform opportunities",
+        summary: "CI/CD, Kubernetes, containers, Linux, observability and automation.",
+        subject: "Contact from javierjimenez.dev — DevOps / Platform",
+        body: "Hi Javier,\n\nI’m reaching out about a DevOps / Platform role or challenge:\n\n",
+      },
+      {
+        id: "talk",
+        shortLabel: "Talk or workshop",
+        title: "Technical talks & workshops",
+        summary: "Practical sessions with live demos on DevOps culture, CI/CD, or AI agents and harness engineering.",
+        subject: "Technical talk or workshop proposal",
+        body: "Hi Javier,\n\nWe’d like to invite you for a technical talk or workshop:\n- Event / school:\n- Approximate date:\n- Audience & topic:\n\n",
+      },
+      {
+        id: "project",
+        shortLabel: "Project / Question",
+        title: "Projects & technical exchange",
+        summary: "Engineering questions, ideas, or feedback on any of the projects published here.",
+        subject: "Technical inquiry — javierjimenez.dev",
+        body: "Hi Javier,\n\nI’m writing after reading your portfolio:\n\n",
+      },
+    ],
   },
   footer: "DevOps Engineer · Murcia, Spain",
 };
