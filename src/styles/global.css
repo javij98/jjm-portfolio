@@ -75,7 +75,27 @@ html.motion-ready [data-reveal] {
   transition: opacity 650ms ease, transform 650ms cubic-bezier(.2,.7,.2,1);
 }
 
-.gallery-filters[hidden], .gallery-card[hidden] { display: none !important; }
+.gallery-filters[hidden],
+.gallery-card[hidden],
+[data-contact-topics][hidden],
+[data-contact-subject-preview][hidden],
+[data-copy-email][hidden],
+[data-copy-icon][hidden] { display: none !important; }
+.contact-topic {
+  min-height: 2.5rem;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  padding: .45rem .65rem;
+  color: #94a3b8;
+  font-family: var(--font-mono);
+  font-size: .75rem;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+.contact-topic:hover, .contact-topic:focus-visible { color: #e2e8f0; }
+.contact-topic[aria-pressed="true"] { border-bottom-color: #34d399; color: #fff; }
+.contact-topic:focus-visible { outline: 2px solid #67e8f9; outline-offset: 2px; border-radius: .25rem; }
 .gallery-filter {
   min-height: 2.75rem;
   border-bottom: 1px solid transparent;
@@ -419,10 +439,12 @@ html.project-dialog-open { overflow: hidden; }
   mask-image: linear-gradient(90deg, transparent 8%, #000 42%, #000 98%);
 }
 .signal-topology--contact {
+  opacity: .58;
   background: radial-gradient(ellipse 70% 100% at 72% 55%, rgba(16,185,129,.13), transparent 75%);
   -webkit-mask-image: linear-gradient(90deg, transparent 15%, #000 45%);
   mask-image: linear-gradient(90deg, transparent 15%, #000 45%);
 }
+.signal-topology--contact .signal-topology-label { display: none; }
 .signal-topology-grid {
   position: absolute;
   inset: 0;

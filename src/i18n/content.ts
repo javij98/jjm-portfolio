@@ -47,6 +47,13 @@ export interface WorkExample {
   };
 }
 
+export interface ContactTopic {
+  id: "devops" | "talk" | "project";
+  label: string;
+  subject: string;
+  body: string;
+}
+
 export interface SiteContent {
   profile: {
     name: string;
@@ -157,13 +164,20 @@ export interface SiteContent {
     title: string;
     description: string;
     statement: string;
+    directEmailLabel: string;
+    topicPickerLabel: string;
+    generalTopicLabel: string;
+    subjectPreviewLabel: string;
     emailLabel: string;
     copyLabel: string;
     copiedLabel: string;
     copyError: string;
+    locationMeta: string;
+    languagesMeta: string;
     linkedinLabel: string;
     githubLabel: string;
     newTabLabel: string;
+    topics: ContactTopic[];
   };
   footer: string;
 }
@@ -627,14 +641,40 @@ export const SITE_ES: SiteContent = {
     title: "Contacto",
     description:
       "Si buscas a alguien para trabajar en CI/CD, Kubernetes, infraestructura, IA y automatización —o quieres proponer una charla técnica o taller práctico—, me encantará conversar.",
-    statement: "Construyamos una entrega más clara, automatizada y fiable.",
+    statement: "¿Tienes una oportunidad, una charla o un proyecto en mente?",
+    directEmailLabel: "Correo directo",
+    topicPickerLabel: "Motivo del correo",
+    generalTopicLabel: "Libre",
+    subjectPreviewLabel: "Asunto",
     emailLabel: "Escribirme un email",
     copyLabel: "Copiar dirección",
     copiedLabel: "Dirección copiada",
     copyError: "No se pudo copiar. Puedes usar el enlace de email.",
+    locationMeta: "Murcia, España · CET / CEST",
+    languagesMeta: "Español · English",
     linkedinLabel: "LinkedIn",
     githubLabel: "GitHub",
     newTabLabel: "se abre en una pestaña nueva",
+    topics: [
+      {
+        id: "devops",
+        label: "DevOps",
+        subject: "Contacto desde javierjimenez.dev — DevOps / Platform",
+        body: "Hola Javier,\n\nTe escribo para comentarte una oportunidad o reto relacionado con DevOps / Platform:\n\n",
+      },
+      {
+        id: "talk",
+        label: "Charla",
+        subject: "Propuesta de charla técnica o taller",
+        body: "Hola Javier,\n\nNos gustaría proponerte una charla técnica o taller:\n- Evento / centro:\n- Fecha aproximada:\n- Público y temática:\n\n",
+      },
+      {
+        id: "project",
+        label: "Proyecto",
+        subject: "Consulta técnica — javierjimenez.dev",
+        body: "Hola Javier,\n\nTe escribo a raíz de tu portfolio:\n\n",
+      },
+    ],
   },
   footer: "DevOps Engineer · Murcia, España",
 };
@@ -1090,14 +1130,40 @@ export const SITE_EN: SiteContent = {
     title: "Contact",
     description:
       "If you’re looking for someone to work on CI/CD, Kubernetes, infrastructure, AI and automation—or want to invite me for a technical talk or practical workshop—I’d love to connect.",
-    statement: "Let’s make delivery clearer, more automated and more reliable.",
+    statement: "Have a role, a talk, or a project in mind?",
+    directEmailLabel: "Direct email",
+    topicPickerLabel: "Email topic",
+    generalTopicLabel: "Open",
+    subjectPreviewLabel: "Subject",
     emailLabel: "Send me an email",
     copyLabel: "Copy address",
     copiedLabel: "Address copied",
     copyError: "Could not copy. You can use the email link.",
+    locationMeta: "Murcia, Spain · CET / CEST",
+    languagesMeta: "Spanish · English",
     linkedinLabel: "LinkedIn",
     githubLabel: "GitHub",
     newTabLabel: "opens in a new tab",
+    topics: [
+      {
+        id: "devops",
+        label: "DevOps",
+        subject: "Contact from javierjimenez.dev — DevOps / Platform",
+        body: "Hi Javier,\n\nI’m reaching out about a DevOps / Platform role or challenge:\n\n",
+      },
+      {
+        id: "talk",
+        label: "Talk",
+        subject: "Technical talk or workshop proposal",
+        body: "Hi Javier,\n\nWe’d like to invite you for a technical talk or workshop:\n- Event / school:\n- Approximate date:\n- Audience & topic:\n\n",
+      },
+      {
+        id: "project",
+        label: "Project",
+        subject: "Technical inquiry — javierjimenez.dev",
+        body: "Hi Javier,\n\nI’m writing after reading your portfolio:\n\n",
+      },
+    ],
   },
   footer: "DevOps Engineer · Murcia, Spain",
 };
