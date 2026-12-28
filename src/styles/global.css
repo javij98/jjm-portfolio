@@ -381,7 +381,12 @@ html.project-dialog-open { overflow: hidden; }
   pointer-events: none;
 }
 .nav-link:is(:hover, :focus-visible) { color: #fff; }
-.nav-link:is(:hover, :focus-visible)::after { transform: scaleX(1); }
+.nav-link[aria-current="page"] { color: #a5f3fc; }
+.nav-link:is(:hover, :focus-visible, [aria-current="page"])::after { transform: scaleX(1); }
+
+[data-mobile-nav] .mobile-nav-icon-close { display: none; }
+[data-mobile-nav][open] .mobile-nav-icon-open { display: none; }
+[data-mobile-nav][open] .mobile-nav-icon-close { display: block; }
 
 /* Informational surfaces get a diffuse light, not a clickable-card outline. */
 .ambient-hover { border-radius: .75rem; }

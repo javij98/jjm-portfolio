@@ -8,7 +8,7 @@ test("footer exposes a localized contact link on human pages without JavaScript"
   try {
     for (const lang of ["es", "en"]) {
       for (const path of ["", "/cv", "/blog"]) {
-        const page = await browser.newPage({ javaScriptEnabled: false });
+        const page = await browser.newPage({ javaScriptEnabled: false, reducedMotion: "reduce" });
         await page.goto(`${base}/${lang}${path}`);
         const link = page.locator("footer").getByRole("link", { name: lang === "es" ? "Contacto" : "Contact", exact: true });
         assert.equal(await link.getAttribute("href"), `/${lang}#contact`);

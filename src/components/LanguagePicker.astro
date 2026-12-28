@@ -17,3 +17,17 @@ const enHref = `/en${suffix}`;
   <span aria-hidden="true" class="text-slate-600">/</span>
   <a href={enHref} lang="en" aria-current={currentLang === "en" ? "page" : undefined} class:list={["rounded px-1 py-1 focus-visible:outline-2 focus-visible:outline-cyan-300", currentLang === "en" ? "text-cyan-200" : "text-slate-400 hover:text-white"]}>EN</a>
 </div>
+
+<script>
+  const picker = document.querySelector<HTMLElement>("[data-language-picker]");
+  picker?.querySelectorAll<HTMLAnchorElement>("a[lang]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (!window.location.hash) return;
+      const target = new URL(link.href, window.location.origin);
+      if (target.hash) return;
+      event.preventDefault();
+      window.location.assign(`${target.pathname}${window.location.hash}`);
+    });
+  });
+</script>

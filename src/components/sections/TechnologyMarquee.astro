@@ -1,5 +1,6 @@
 ---
 import type { SiteContent } from "../../i18n/content";
+import Icon from "../Icon.astro";
 
 interface Props {
   content: SiteContent["skills"];
@@ -10,7 +11,19 @@ const { content } = Astro.props;
 <div class="mx-auto max-w-6xl px-5 py-5 sm:px-6" aria-label={content.marqueeLabel}>
   <div class="mb-2 flex items-center justify-between gap-3">
     <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-400">{content.marqueeLabel}</p>
-    <button type="button" class="marquee-pause min-h-9 text-xs text-cyan-200 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300" data-marquee-pause data-pause-label={content.marqueePause} data-resume-label={content.marqueeResume} aria-pressed="false" hidden>{content.marqueePause}</button>
+    <button
+      type="button"
+      class="marquee-pause inline-flex min-h-9 items-center gap-1.5 text-xs text-cyan-200 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+      data-marquee-pause
+      data-pause-label={content.marqueePause}
+      data-resume-label={content.marqueeResume}
+      aria-pressed="false"
+      hidden
+    >
+      <Icon name="pause" data-marquee-icon="pause" class="h-3.5 w-3.5 shrink-0" />
+      <Icon name="play" data-marquee-icon="play" hidden class="h-3.5 w-3.5 shrink-0" />
+      <span data-marquee-pause-label>{content.marqueePause}</span>
+    </button>
   </div>
   <div class="skills-marquee py-2" tabindex="0" data-skills-marquee>
     <div class="skills-marquee-track">
@@ -24,15 +37,26 @@ const { content } = Astro.props;
   </div>
 </div>
 
+<style>
+  [data-marquee-pause][hidden],
+  [data-marquee-icon][hidden] { display: none !important; }
+</style>
+
 <script>
   const marquee = document.querySelector<HTMLElement>("[data-skills-marquee]");
   const pauseButton = document.querySelector<HTMLButtonElement>("[data-marquee-pause]");
+  const pauseLabel = pauseButton?.querySelector<HTMLElement>("[data-marquee-pause-label]");
+  const pauseIcon = pauseButton?.querySelector<SVGElement>('[data-marquee-icon="pause"]');
+  const playIcon = pauseButton?.querySelector<SVGElement>('[data-marquee-icon="play"]');
   if (marquee && pauseButton && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     pauseButton.hidden = false;
-    pauseButton.addEventListener("click", () => {
+    pauseButton.addEventListener("click", (event) => {
+      if (event.detail > 0) pauseButton.blur();
       const paused = pauseButton.getAttribute("aria-pressed") !== "true";
       pauseButton.setAttribute("aria-pressed", String(paused));
-      pauseButton.textContent = paused ? pauseButton.dataset.resumeLabel ?? "" : pauseButton.dataset.pauseLabel ?? "";
+      if (pauseLabel) pauseLabel.textContent = paused ? pauseButton.dataset.resumeLabel ?? "" : pauseButton.dataset.pauseLabel ?? "";
+      if (pauseIcon) pauseIcon.hidden = paused;
+      if (playIcon) playIcon.hidden = !paused;
       marquee.classList.toggle("is-paused", paused);
     });
   }

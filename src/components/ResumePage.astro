@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Icon from "./Icon.astro";
 import ResumeViewPicker from "./ResumeViewPicker.astro";
 import CvContents from "./CvContents.astro";
 import Experience from "./sections/Experience.astro";
@@ -103,14 +104,38 @@ const copy = lang === "es"
       </div>
       <p class="mt-5 max-w-3xl text-base leading-relaxed text-slate-300">{copy.summary}</p>
       <div data-cv-actions class="mt-4 flex flex-wrap gap-2">
-        <a href={`mailto:${content.profile.email}`} class="signal-hover inline-flex min-h-10 items-center rounded-md border border-cyan-300/30 bg-cyan-300/10 px-3.5 py-2 font-mono text-xs text-cyan-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">{copy.mail}</a>
-        <a href={content.profile.linkedin} target="_blank" rel="noreferrer" class="signal-hover inline-flex min-h-10 items-center rounded-md border border-white/15 px-3.5 py-2 font-mono text-xs text-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">LinkedIn</a>
-        <a href={`/${lang}/cv#projects`} class="signal-hover inline-flex min-h-10 items-center rounded-md border border-white/15 px-3.5 py-2 font-mono text-xs text-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">{copy.portfolio}</a>
+        <a href={`mailto:${content.profile.email}`} class="signal-hover inline-flex min-h-10 items-center gap-1.5 rounded-md border border-cyan-300/30 bg-cyan-300/10 px-3.5 py-2 font-mono text-xs text-cyan-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
+          <Icon name="mail" class="h-3.5 w-3.5 shrink-0 text-cyan-300" />
+          <span>{copy.mail}</span>
+        </a>
+        <a href={content.profile.linkedin} target="_blank" rel="noopener noreferrer" class="signal-hover inline-flex min-h-10 items-center gap-1.5 rounded-md border border-white/15 px-3.5 py-2 font-mono text-xs text-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
+          <Icon name="linkedin" class="h-3.5 w-3.5 shrink-0 text-cyan-300" />
+          <span>LinkedIn</span>
+          <Icon name="arrow-up-right" class="h-3 w-3 shrink-0 opacity-70" />
+          <span class="sr-only"> ({content.contact.newTabLabel})</span>
+        </a>
+        <a href={content.profile.github} target="_blank" rel="noopener noreferrer" class="signal-hover inline-flex min-h-10 items-center gap-1.5 rounded-md border border-white/15 px-3.5 py-2 font-mono text-xs text-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
+          <Icon name="github" class="h-3.5 w-3.5 shrink-0 text-cyan-300" />
+          <span>GitHub</span>
+          <Icon name="arrow-up-right" class="h-3 w-3 shrink-0 opacity-70" />
+          <span class="sr-only"> ({content.contact.newTabLabel})</span>
+        </a>
+        <a href={`/${lang}/cv#projects`} class="signal-hover inline-flex min-h-10 items-center gap-1.5 rounded-md border border-white/15 px-3.5 py-2 font-mono text-xs text-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
+          <Icon name="folder" class="h-3.5 w-3.5 shrink-0 text-slate-400" />
+          <span>{copy.portfolio}</span>
+        </a>
         {talks.length > 0 && (
-          <a href={`/${lang}/talks`} class="signal-hover inline-flex min-h-10 items-center rounded-md border border-white/15 px-3.5 py-2 font-mono text-xs text-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">{content.nav.talks}</a>
+          <a href={`/${lang}/talks`} class="signal-hover inline-flex min-h-10 items-center gap-1.5 rounded-md border border-white/15 px-3.5 py-2 font-mono text-xs text-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
+            <Icon name="message" class="h-3.5 w-3.5 shrink-0 text-emerald-300" />
+            <span>{content.nav.talks}</span>
+          </a>
         )}
         <details data-cv-download class="relative">
-          <summary class="signal-hover inline-flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-md border border-emerald-300/40 bg-emerald-300/10 px-3.5 py-2 font-mono text-xs text-emerald-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300 [&::-webkit-details-marker]:hidden">{copy.download}<svg aria-hidden="true" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="m6 9 6 6 6-6" /></svg></summary>
+          <summary class="signal-hover inline-flex min-h-10 cursor-pointer list-none items-center gap-1.5 rounded-md border border-emerald-300/40 bg-emerald-300/10 px-3.5 py-2 font-mono text-xs text-emerald-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300 [&::-webkit-details-marker]:hidden">
+            <Icon name="download" class="h-3.5 w-3.5 shrink-0 text-emerald-300" />
+            <span>{copy.download}</span>
+            <Icon name="chevron-down" class="h-3.5 w-3.5 shrink-0" strokeWidth={1.6} />
+          </summary>
           <div role="group" aria-label={copy.download} class="absolute left-0 top-full z-30 mt-2 min-w-48 rounded-md border border-white/10 bg-slate-950 p-1 shadow-xl sm:left-auto sm:right-0">
             {([
               { language: "es", label: copy.downloadSpanish, filename: "JavierJimenezMolina_cv_es.pdf" },
@@ -153,13 +178,14 @@ const copy = lang === "es"
             <p class="mt-3 text-base leading-7 text-slate-300">{talksCopy.cvDescription}</p>
           </div>
           <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <a href={`/${lang}/talks`} class="nav-link inline-flex min-h-10 items-center font-mono text-xs font-medium text-cyan-200 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
-              {talksCopy.cvLinkLabel}<span aria-hidden="true" class="ml-1.5">↗</span>
+            <a href={`/${lang}/talks`} class="nav-link inline-flex min-h-10 items-center gap-1.5 font-mono text-xs font-medium text-cyan-200 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
+              <span>{talksCopy.cvLinkLabel}</span>
+              <Icon name="arrow-right" class="h-3.5 w-3.5 shrink-0" />
             </a>
             <a href={SLIDES_HUB_URL} target="_blank" rel="noopener noreferrer" class="nav-link inline-flex min-h-10 items-center gap-1.5 font-mono text-xs font-medium text-emerald-300 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
-              <svg aria-hidden="true" class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h20" /><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" /><path d="m7 21 5-5 5 5" /></svg>
+              <Icon name="presentation" class="h-3.5 w-3.5 shrink-0" />
               <span>{talksCopy.slidesHubShort}</span>
-              <span aria-hidden="true">↗</span>
+              <Icon name="arrow-up-right" class="h-3.5 w-3.5 shrink-0" />
             </a>
           </div>
         </div>
@@ -310,13 +336,14 @@ const copy = lang === "es"
             <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-300">{talksCopy.cvDescription}</p>
           </div>
           <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <a href={`/${lang}/talks`} class="font-mono text-xs text-cyan-200 underline-offset-4 hover:text-white hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-cyan-300">
-              {talksCopy.cvLinkLabel} ↗
+            <a href={`/${lang}/talks`} class="inline-flex items-center gap-1.5 font-mono text-xs text-cyan-200 underline-offset-4 hover:text-white hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-cyan-300">
+              <span>{talksCopy.cvLinkLabel}</span>
+              <Icon name="arrow-right" class="h-3.5 w-3.5 shrink-0" />
             </a>
             <a href={SLIDES_HUB_URL} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-mono text-xs text-emerald-300 underline-offset-4 hover:text-white hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-cyan-300">
-              <svg aria-hidden="true" class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h20" /><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" /><path d="m7 21 5-5 5 5" /></svg>
+              <Icon name="presentation" class="h-3.5 w-3.5 shrink-0" />
               <span>{talksCopy.slidesHubShort}</span>
-              <span aria-hidden="true">↗</span>
+              <Icon name="arrow-up-right" class="h-3.5 w-3.5 shrink-0" />
             </a>
           </div>
         </div>
@@ -341,10 +368,6 @@ const copy = lang === "es"
         </div>
       </section>
     )}
-
-    <div class="mt-7 flex flex-wrap items-center justify-end gap-3 border-t border-white/10 pt-5 text-xs text-slate-500">
-      <a href={content.profile.github} target="_blank" rel="noreferrer" class="rounded-sm text-slate-300 underline decoration-white/20 underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-cyan-300">GitHub</a>
-    </div>
   </article>
   </div>
   </div>

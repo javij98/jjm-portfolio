@@ -8,6 +8,8 @@ const target = `/${lang}/cv`;
 {view === "compact" ? <ResumePage lang={lang} view="compact" /> : (
   <html lang={lang}>
     <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
       <link rel="canonical" href={new URL(target, Astro.site).href} />
       <noscript><meta http-equiv="refresh" content={`0;url=${target}`} /></noscript>
       <title>{lang === "es" ? "CV · Vista completa" : "CV · Full view"}</title>
