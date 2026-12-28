@@ -4,6 +4,10 @@ import { Command } from "cmdk";
 import {
   Briefcase,
   BookOpen,
+  Check,
+  Copy,
+  Download,
+  FileCode2,
   FileText,
   FolderKanban,
   Github,
@@ -26,6 +30,8 @@ import { cvEmailHref } from "../lib/cv-actions";
 
 interface Props {
   lang: Locale;
+  mode?: "human" | "llm";
+  isCv?: boolean;
   email: string;
   linkedin: string;
   githubHref: string;
@@ -38,19 +44,31 @@ interface MenuItem {
   keywords: string;
   icon: LucideIcon;
   action: () => void;
+  keepOpen?: boolean;
 }
 
-export default function CommandMenu({ lang, email, linkedin, githubHref, blogEnabled, talksEnabled }: Props) {
+export default function CommandMenu({
+  lang,
+  mode = "human",
+  isCv = false,
+  email,
+  linkedin,
+  githubHref,
+  blogEnabled,
+  talksEnabled,
+}: Props) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [entries, setEntries] = useState<SearchEntry[]>([]);
   const [indexState, setIndexState] = useState<"idle" | "loading" | "ready" | "partial">("idle");
   const [showHint, setShowHint] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const wasOpenRef = useRef(false);
   const restoreFocusRef = useRef(false);
+  const copyTimerRef = useRef<number>(0);
 
   const isSpanish = lang === "es";
   const labels = isSpanish
@@ -63,12 +81,18 @@ export default function CommandMenu({ lang, email, linkedin, githubHref, blogEna
         partial: "Algunas páginas no están disponibles; los resultados pueden estar incompletos.",
         results: "Contenido",
         actions: "Acciones",
+        downloadCv: ["Descargar CV en español (PDF)", "Descargar CV en inglés (PDF)"],
+        downloadHint: "Descarga directa del PDF",
         emailCv: ["Enviarte el CV en español por correo", "Enviarte el CV en inglés por correo"],
         emailHint: "Abre un borrador con el enlace al PDF",
+        copyEmail: "Copiar dirección de email",
+        emailCopied: "Dirección copiada al portapapeles",
+        switchToLlm: isCv ? "Ver CV en modo LLM (Markdown)" : "Ver web en modo LLM (Markdown)",
+        switchToHuman: isCv ? "Volver al CV visual (Human)" : "Volver a la web visual (Human)",
         hint: "Busca en la web",
         shortHint: "Buscar",
         close: "Cerrar",
-        sections: ["Secciones", "Enlaces", "Idioma"],
+        sections: ["Secciones", "Enlaces", "Idioma y modo"],
         items: ["Inicio", "Sobre mí", "Proyectos", "Experiencia", "Competencias", "Formación", "Contacto", "GitHub", "LinkedIn", "Enviar email", "Español", "English"],
       }
     : {
@@ -80,12 +104,18 @@ export default function CommandMenu({ lang, email, linkedin, githubHref, blogEna
         partial: "Some pages are unavailable; results may be incomplete.",
         results: "Content",
         actions: "Actions",
+        downloadCv: ["Download Spanish CV (PDF)", "Download English CV (PDF)"],
+        downloadHint: "Direct PDF download",
         emailCv: ["Email yourself the Spanish CV", "Email yourself the English CV"],
         emailHint: "Opens an email draft with the PDF link",
+        copyEmail: "Copy email address",
+        emailCopied: "Address copied to clipboard",
+        switchToLlm: isCv ? "View CV in LLM mode (Markdown)" : "View site in LLM mode (Markdown)",
+        switchToHuman: isCv ? "Switch to visual CV (Human)" : "Switch to visual site (Human)",
         hint: "Search the site",
         shortHint: "Search",
         close: "Close",
-        sections: ["Sections", "Links", "Language"],
+        sections: ["Sections", "Links", "Language & mode"],
         items: ["Home", "About", "Projects", "Experience", "Skills", "Education", "Contact", "GitHub", "LinkedIn", "Send email", "Español", "English"],
       };
 
@@ -104,10 +134,36 @@ export default function CommandMenu({ lang, email, linkedin, githubHref, blogEna
       document.getElementById(id)?.scrollIntoView();
     } else window.location.assign(`${path}#${id}`);
   };
+
   const switchLanguage = (target: Locale) => {
     const suffix = window.location.pathname.replace(/^\/(es|en)/, "").replace(/\/+$/, "");
     window.location.assign(`/${target}${suffix}${window.location.hash}`);
   };
+
+  const copyEmailAddress = async () => {
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopiedEmail(true);
+      window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => setCopiedEmail(false), 2200);
+    } catch {
+      window.location.assign(`mailto:${email}`);
+    }
+  };
+
+  const triggerPdfDownload = (pdfLanguage: Locale) => {
+    const filename = pdfLanguage === "es" ? "JavierJimenezMolina_cv_es.pdf" : "JavierJimenezMolinaCV_en.pdf";
+    const link = document.createElement("a");
+    link.href = `/${pdfLanguage}/cv.pdf`;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  };
+
+  const modeHref = mode === "llm"
+    ? (isCv ? `/${lang}/cv` : `/${lang}`)
+    : (isCv ? `/${lang}/cv/llm` : `/${lang}/llm`);
 
   const sections: MenuItem[] = [
     { label: labels.items[0], keywords: "home inicio", icon: Home, action: () => navigate("hero") },
@@ -125,22 +181,48 @@ export default function CommandMenu({ lang, email, linkedin, githubHref, blogEna
     ...(talksEnabled ? [{ label: isSpanish ? "Ver presentaciones y PDFs" : "View presentations & PDFs", keywords: "slides diapositivas presentaciones pdf charlas talks", icon: Presentation, action: () => window.open(SLIDES_HUB_URL, "_blank", "noopener,noreferrer") }] : []),
     { label: labels.items[7], keywords: "github code", icon: Github, action: () => window.open(githubHref, "_blank", "noopener,noreferrer") },
     { label: labels.items[8], keywords: "linkedin social", icon: Linkedin, action: () => window.open(linkedin, "_blank", "noopener,noreferrer") },
-    { label: labels.items[9], keywords: "email mail", icon: Mail, action: () => window.location.assign(`mailto:${email}`) },
+    { label: labels.items[9], keywords: "email mail correo", icon: Mail, action: () => window.location.assign(`mailto:${email}`) },
+    { label: copiedEmail ? labels.emailCopied : labels.copyEmail, keywords: "copy copiar email correo direccion address", icon: copiedEmail ? Check : Copy, action: () => { void copyEmailAddress(); }, keepOpen: true },
   ];
   const languages: MenuItem[] = [
     { label: labels.items[10], keywords: "spanish espanol es", icon: Languages, action: () => switchLanguage("es") },
     { label: labels.items[11], keywords: "english en", icon: Languages, action: () => switchLanguage("en") },
+    {
+      label: mode === "llm" ? labels.switchToHuman : labels.switchToLlm,
+      keywords: "llm markdown human md modo mode reading",
+      icon: FileCode2,
+      action: () => window.location.assign(modeHref),
+    },
   ];
 
   const normalizedQuery = normalize(query);
   const cvQuery = /\b(cv|curriculum|resume)\b/.test(normalizedQuery);
   const emailIntent = /\b(envi\w*|mand\w*|recib\w*|send\w*|email|e mail|correo|mail)\b/.test(normalizedQuery);
-  const showCvActions = !query.trim() || (cvQuery && (emailIntent || /^(cv|curriculum|resume)$/.test(normalizedQuery.trim())));
+  const downloadIntent = /\b(descarg\w*|bajar|download\w*|pdf)\b/.test(normalizedQuery);
+  const bareCvQuery = /^(cv|curriculum|resume)$/.test(normalizedQuery.trim());
   const wantsSpanish = /\b(espanol|spanish)\b/.test(normalizedQuery);
   const wantsEnglish = /\b(ingles|english)\b/.test(normalizedQuery);
-  const cvActions = (["es", "en"] as const).filter((pdfLanguage) => showCvActions &&
-    (!(wantsSpanish || wantsEnglish) || (pdfLanguage === "es" ? wantsSpanish : wantsEnglish)))
-    .map((pdfLanguage) => ({ pdfLanguage, href: cvEmailHref(lang, pdfLanguage), label: labels.emailCv[pdfLanguage === "es" ? 0 : 1] }));
+  const filterByPdfLang = (pdfLanguage: Locale) =>
+    !(wantsSpanish || wantsEnglish) || (pdfLanguage === "es" ? wantsSpanish : wantsEnglish);
+
+  const showEmailCvActions = !query.trim() || (cvQuery && (emailIntent || (!downloadIntent && bareCvQuery)));
+  const showDownloadCvActions = !query.trim() || ((cvQuery || downloadIntent) && (downloadIntent || (!emailIntent && bareCvQuery)));
+
+  const cvEmailActions = (["es", "en"] as const)
+    .filter((pdfLanguage) => showEmailCvActions && filterByPdfLang(pdfLanguage))
+    .map((pdfLanguage) => ({
+      pdfLanguage,
+      href: cvEmailHref(lang, pdfLanguage),
+      label: labels.emailCv[pdfLanguage === "es" ? 0 : 1],
+    }));
+
+  const cvDownloadActions = (["es", "en"] as const)
+    .filter((pdfLanguage) => showDownloadCvActions && filterByPdfLang(pdfLanguage))
+    .map((pdfLanguage) => ({
+      pdfLanguage,
+      href: `/${pdfLanguage}/cv.pdf`,
+      label: labels.downloadCv[pdfLanguage === "es" ? 0 : 1],
+    }));
 
   useEffect(() => {
     const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
@@ -201,17 +283,22 @@ export default function CommandMenu({ lang, email, linkedin, githubHref, blogEna
     } else {
       document.body.style.overflow = "";
       setQuery("");
+      setCopiedEmail(false);
+      window.clearTimeout(copyTimerRef.current);
       if (wasOpenRef.current && restoreFocusRef.current) triggerRef.current?.focus();
       restoreFocusRef.current = false;
     }
     return () => {
       document.body.style.overflow = "";
+      window.clearTimeout(copyTimerRef.current);
     };
   }, [open]);
 
-  const run = (action: () => void) => {
-    restoreFocusRef.current = false;
-    setOpen(false);
+  const run = (action: () => void, keepOpen = false) => {
+    if (!keepOpen) {
+      restoreFocusRef.current = false;
+      setOpen(false);
+    }
     action();
   };
 
@@ -223,6 +310,8 @@ export default function CommandMenu({ lang, email, linkedin, githubHref, blogEna
       window.location.href = href;
     }
   };
+
+  const hasActions = cvEmailActions.length > 0 || cvDownloadActions.length > 0;
 
   return (
     <>
@@ -280,10 +369,11 @@ export default function CommandMenu({ lang, email, linkedin, githubHref, blogEna
                 <Command.Input ref={inputRef} value={query} onValueChange={setQuery} placeholder={labels.placeholder} className="h-13 min-w-0 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-slate-400" />
                 <button type="button" onClick={() => { restoreFocusRef.current = false; setOpen(false); }} aria-label={labels.close} className="rounded-md p-2 text-slate-400 hover:text-white focus-visible:outline-2 focus-visible:outline-cyan-300"><X className="h-4 w-4" /></button>
               </div>
+              {copiedEmail && <p role="status" className="border-b border-emerald-400/20 bg-emerald-400/10 px-4 py-2 font-mono text-xs text-emerald-200">{labels.emailCopied}</p>}
               <Command.List className="max-h-[min(65vh,28rem)] overflow-y-auto p-2">
                 {indexState === "loading" && query.trim() && <p role="status" className="px-3 py-2 text-xs text-slate-400">{labels.loading}</p>}
                 {indexState === "partial" && <p role="status" className="px-3 py-2 text-xs text-amber-200">{labels.partial}</p>}
-                {query.trim() && indexState !== "loading" && !results.length && !cvActions.length && !groups.some((group) => group.length) && <p className="px-3 py-6 text-center text-sm text-slate-400">{labels.empty}</p>}
+                {query.trim() && indexState !== "loading" && !results.length && !hasActions && !groups.some((group) => group.length) && <p className="px-3 py-6 text-center text-sm text-slate-400">{labels.empty}</p>}
                 {results.length > 0 && <Command.Group heading={labels.results} className="mb-2 font-mono text-[11px] uppercase tracking-wider text-slate-400 [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-2">
                   {results.map(({ entry }) => (
                     <Command.Item key={entry.href} value={entry.href} onSelect={() => run(() => openResult(entry.href))} className="flex cursor-pointer items-start gap-3 rounded-md px-3 py-2.5 text-sm normal-case tracking-normal text-slate-200 outline-none data-[selected=true]:bg-emerald-400/10 data-[selected=true]:text-white">
@@ -295,18 +385,24 @@ export default function CommandMenu({ lang, email, linkedin, githubHref, blogEna
                 {groups.map((group, groupIndex) => group.length > 0 && (
                   <Command.Group key={labels.sections[groupIndex]} heading={labels.sections[groupIndex]} className="mb-2 font-mono text-[11px] uppercase tracking-wider text-slate-400 [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-2">
                     {group.map((item) => (
-                      <Command.Item key={item.label} value={`${item.label} ${item.keywords}`} onSelect={() => run(item.action)} className="flex cursor-pointer items-center gap-3 rounded-md px-3 py-2.5 text-sm normal-case tracking-normal text-slate-200 outline-none data-[selected=true]:bg-emerald-400/10 data-[selected=true]:text-white">
+                      <Command.Item key={item.label} value={`${item.label} ${item.keywords}`} onSelect={() => run(item.action, item.keepOpen)} className="flex cursor-pointer items-center gap-3 rounded-md px-3 py-2.5 text-sm normal-case tracking-normal text-slate-200 outline-none data-[selected=true]:bg-emerald-400/10 data-[selected=true]:text-white">
                         <item.icon className="h-4 w-4 text-cyan-300" aria-hidden="true" />
                         {item.label}
                       </Command.Item>
                     ))}
                   </Command.Group>
                 ))}
-                {cvActions.length > 0 && <Command.Group heading={labels.actions} className="mb-2 font-mono text-[11px] uppercase tracking-wider text-slate-400 [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-2">
-                  {cvActions.map(({ pdfLanguage, href, label }) => (
-                    <Command.Item key={pdfLanguage} value={`email-cv-${pdfLanguage}`} data-search-action={`email-cv-${pdfLanguage}`} data-action-href={href} onSelect={() => run(() => window.location.assign(href))} className="flex cursor-pointer items-start gap-3 rounded-md px-3 py-2.5 text-sm normal-case tracking-normal text-slate-200 outline-none data-[selected=true]:bg-emerald-400/10 data-[selected=true]:text-white">
+                {hasActions && <Command.Group heading={labels.actions} className="mb-2 font-mono text-[11px] uppercase tracking-wider text-slate-400 [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-2">
+                  {cvEmailActions.map(({ pdfLanguage, href, label }) => (
+                    <Command.Item key={`email-${pdfLanguage}`} value={`email-cv-${pdfLanguage}`} data-search-action={`email-cv-${pdfLanguage}`} data-action-href={href} onSelect={() => run(() => window.location.assign(href))} className="flex cursor-pointer items-start gap-3 rounded-md px-3 py-2.5 text-sm normal-case tracking-normal text-slate-200 outline-none data-[selected=true]:bg-emerald-400/10 data-[selected=true]:text-white">
                       <Mail className="mt-1 h-4 w-4 shrink-0 text-cyan-300" aria-hidden="true" />
                       <span><span className="block">{label}</span><span className="block text-xs text-slate-400">{labels.emailHint}</span></span>
+                    </Command.Item>
+                  ))}
+                  {cvDownloadActions.map(({ pdfLanguage, href, label }) => (
+                    <Command.Item key={`download-${pdfLanguage}`} value={`download-cv-${pdfLanguage}`} data-search-action={`download-cv-${pdfLanguage}`} data-action-href={href} onSelect={() => run(() => triggerPdfDownload(pdfLanguage))} className="flex cursor-pointer items-start gap-3 rounded-md px-3 py-2.5 text-sm normal-case tracking-normal text-slate-200 outline-none data-[selected=true]:bg-emerald-400/10 data-[selected=true]:text-white">
+                      <Download className="mt-1 h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />
+                      <span><span className="block">{label}</span><span className="block text-xs text-slate-400">{labels.downloadHint}</span></span>
                     </Command.Item>
                   ))}
                 </Command.Group>}

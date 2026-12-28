@@ -1,5 +1,6 @@
 ---
 import type { Locale } from "../../i18n/content";
+import Icon from "../Icon.astro";
 import { HOME_TALKS_PREVIEW_LIMIT, SLIDES_HUB_URL } from "../../config/site";
 import { getFeaturedTalks, getPublishedTalks, TALKS_COPY } from "../../data/talks";
 import SectionHeading from "./SectionHeading.astro";
@@ -50,12 +51,12 @@ const mailtoHref = `mailto:${email}?subject=${encodeURIComponent(copy.ctaMailSub
           </ul>
           <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
             <a href={SLIDES_HUB_URL} target="_blank" rel="noopener noreferrer" class="signal-hover inline-flex min-h-10 items-center gap-2 rounded-lg border border-cyan-300/40 bg-cyan-300/10 px-4 py-2 font-mono text-xs font-medium text-cyan-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
-              <svg aria-hidden="true" class="h-4 w-4 shrink-0 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h20" /><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" /><path d="m7 21 5-5 5 5" /></svg>
+              <Icon name="presentation" class="h-4 w-4 shrink-0 text-cyan-300" />
               <span>{copy.slidesHubAction}</span>
-              <span aria-hidden="true">↗</span>
+              <Icon name="arrow-up-right" class="h-3.5 w-3.5 shrink-0" />
             </a>
             <a href="#speaking-cta" class="nav-link inline-flex min-h-10 items-center gap-1.5 font-mono text-xs font-medium text-emerald-300 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
-              <svg aria-hidden="true" class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
+              <Icon name="message" class="h-3.5 w-3.5 shrink-0" />
               <span>{copy.inviteShortLabel}</span>
               <span aria-hidden="true">↓</span>
             </a>
@@ -123,8 +124,9 @@ const mailtoHref = `mailto:${email}?subject=${encodeURIComponent(copy.ctaMailSub
               ))}
             </ul>
 
-            <span class="mt-auto pt-6 font-mono text-xs font-medium text-cyan-200">
-              {copy.viewDetailsLabel} <span aria-hidden="true">↗</span>
+            <span class="mt-auto inline-flex items-center gap-1.5 pt-6 font-mono text-xs font-medium text-cyan-200">
+              <span>{copy.viewDetailsLabel}</span>
+              <Icon name="arrow-right" class="h-3.5 w-3.5 shrink-0" />
             </span>
           </div>
         </a>
@@ -135,17 +137,19 @@ const mailtoHref = `mailto:${email}?subject=${encodeURIComponent(copy.ctaMailSub
   {!full && (
     <div class="mt-8 flex flex-wrap items-center gap-3" data-reveal>
       <a href={`/${lang}/talks`} class="signal-hover inline-flex min-h-11 items-center gap-2 rounded-lg border border-cyan-300/40 px-5 py-2.5 text-sm font-semibold text-cyan-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
-        <span>{copy.viewAllLabel}</span><span aria-hidden="true">↗</span>
+        <Icon name="message" class="h-4 w-4 shrink-0 text-emerald-300" />
+        <span>{copy.viewAllLabel}</span>
+        <Icon name="arrow-right" class="h-4 w-4 shrink-0" />
       </a>
       <a href={SLIDES_HUB_URL} target="_blank" rel="noopener noreferrer" class="signal-hover inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/15 px-4 py-2.5 font-mono text-xs text-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
-        <svg aria-hidden="true" class="h-4 w-4 shrink-0 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h20" /><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" /><path d="m7 21 5-5 5 5" /></svg>
+        <Icon name="presentation" class="h-4 w-4 shrink-0 text-cyan-300" />
         <span>{copy.slidesHubAction}</span>
-        <span aria-hidden="true">↗</span>
+        <Icon name="arrow-up-right" class="h-3.5 w-3.5 shrink-0" />
       </a>
       <a href={`/${lang}/talks#speaking-cta`} class="nav-link inline-flex min-h-11 items-center gap-1.5 px-3 py-2 font-mono text-xs text-emerald-300 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
-        <svg aria-hidden="true" class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
+        <Icon name="message" class="h-3.5 w-3.5 shrink-0" />
         <span>{copy.inviteShortLabel}</span>
-        <span aria-hidden="true">→</span>
+        <Icon name="arrow-right" class="h-3.5 w-3.5 shrink-0" />
       </a>
     </div>
   )}
@@ -157,12 +161,13 @@ const mailtoHref = `mailto:${email}?subject=${encodeURIComponent(copy.ctaMailSub
       <p class="mt-4 max-w-2xl text-base leading-7 text-slate-300">{copy.ctaText}</p>
       <div class="mt-7 flex flex-wrap gap-3">
         <a href={mailtoHref} class="signal-hover inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-emerald-300 bg-emerald-400 px-5 py-2.5 text-sm font-semibold text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300">
-          <svg aria-hidden="true" class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>
+          <Icon name="mail" class="h-4 w-4 shrink-0" strokeWidth={2} />
           <span>{copy.ctaPrimary}</span>
-          <span aria-hidden="true">↗</span>
+          <Icon name="arrow-up-right" class="h-4 w-4 shrink-0" strokeWidth={2} />
         </a>
-        <a href={`/${lang}?topic=talk#contact`} class="signal-hover inline-flex min-h-11 items-center justify-center rounded-lg border border-white/20 px-5 py-2.5 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
-          {copy.ctaSecondary}
+        <a href={`/${lang}?topic=talk#contact`} class="signal-hover inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-white/20 px-5 py-2.5 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
+          <span>{copy.ctaSecondary}</span>
+          <Icon name="arrow-right" class="h-4 w-4 shrink-0" />
         </a>
       </div>
     </section>

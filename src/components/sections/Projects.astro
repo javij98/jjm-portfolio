@@ -1,5 +1,6 @@
 ---
 import type { Locale, ProjectCategory, SiteContent } from "../../i18n/content";
+import Icon from "../Icon.astro";
 import { HOME_PROJECT_PREVIEW_LIMIT } from "../../config/site";
 import { PROJECT_COVERS } from "../../data/project-covers";
 import SectionHeading from "./SectionHeading.astro";
@@ -45,8 +46,9 @@ const categoryCount = (category: "all" | ProjectCategory) =>
           <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-emerald-300">{project.kind}</p>
           <ProjectHeading class="mt-3 text-xl font-semibold tracking-tight text-white">{project.name}</ProjectHeading>
           <p class="mt-3 text-sm leading-6 text-slate-300">{project.description}</p>
-          <button type="button" class="project-details-trigger mt-4 inline-flex min-h-11 items-center self-start font-mono text-xs text-cyan-200 underline-offset-4 hover:text-cyan-100 hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300" data-project-open aria-haspopup="dialog" aria-controls={`project-dialog-${index}`}>
-            {content.detailsLabel}<span aria-hidden="true" class="ml-1">↗</span>
+          <button type="button" class="project-details-trigger mt-4 inline-flex min-h-11 items-center gap-1.5 self-start font-mono text-xs text-cyan-200 underline-offset-4 hover:text-cyan-100 hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300" data-project-open aria-haspopup="dialog" aria-controls={`project-dialog-${index}`}>
+            <span>{content.detailsLabel}</span>
+            <Icon name="arrow-right" class="h-3.5 w-3.5 shrink-0" />
           </button>
           <ul class="mt-auto flex flex-wrap gap-x-2 gap-y-1 pt-6 font-mono text-[11px] text-slate-400" aria-label={content.stackLabel}>
             {project.stack.map((technology, techIndex) => <li>{techIndex > 0 && <span aria-hidden="true" class="mr-2 text-slate-600">·</span>}{technology}</li>)}
@@ -64,7 +66,7 @@ const categoryCount = (category: "all" | ProjectCategory) =>
         </button>
       </div>
       <div class="project-dialog-cover" aria-hidden="true">
-        {PROJECT_COVERS[project.visual] ? <img src={PROJECT_COVERS[project.visual]} alt="" width="800" height="450" loading="lazy" decoding="async" /> : <span class="gallery-mark">{project.visual}</span>}
+        {PROJECT_COVERS[project.visual] ? <img src={PROJECT_COVERS[project.visual]} alt="" width="800" height="450" decoding="async" /> : <span class="gallery-mark">{project.visual}</span>}
       </div>
       <div class="project-dialog-content">
         <h2 id={`project-dialog-title-${index}`} class="text-2xl font-bold tracking-tight text-white sm:text-3xl">{project.name}</h2>
@@ -88,8 +90,9 @@ const categoryCount = (category: "all" | ProjectCategory) =>
     </dialog>
   ))}
   {!full && content.items.length > HOME_PROJECT_PREVIEW_LIMIT && (
-    <a href={`/${lang}/projects`} class="signal-hover mt-9 inline-flex min-h-11 items-center rounded-lg border border-cyan-300/40 px-5 py-2.5 text-sm font-semibold text-cyan-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
-      {content.viewAllLabel}<span aria-hidden="true" class="ml-3">↗</span>
+    <a href={`/${lang}/projects`} class="signal-hover mt-9 inline-flex min-h-11 items-center gap-2 rounded-lg border border-cyan-300/40 px-5 py-2.5 text-sm font-semibold text-cyan-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
+      <span>{content.viewAllLabel}</span>
+      <Icon name="arrow-right" class="h-4 w-4 shrink-0" />
     </a>
   )}
 </div>

@@ -52,7 +52,7 @@ test("talk detail pages preserve exact route across language switches and link t
     assert.match(await page.locator("main h1").textContent(), /Agentes de IA y Harness Engineering/);
     assert.equal((await page.locator("#talk-related").textContent()).trim(), "Otras charlas");
     assert.equal(
-      await page.locator('a[href="https://slides.javierjimenez.dev"]').count(),
+      await page.locator('[data-talk-detail] a[href="https://slides.javierjimenez.dev"]').count(),
       1,
       "talk page should point cleanly to the central slides portal",
     );

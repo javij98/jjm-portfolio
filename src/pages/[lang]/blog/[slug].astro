@@ -1,5 +1,6 @@
 ---
 import Layout from "../../../layouts/Layout.astro";
+import Icon from "../../../components/Icon.astro";
 import { BLOG_ENABLED } from "../../../config/site";
 import { BLOG_POSTS } from "../../../data/blog";
 import { LOCALES, SITE_BY_LANG, isLocale, type Locale } from "../../../i18n/content";
@@ -9,18 +10,67 @@ export function getStaticPaths() {
 const langParam = Astro.params.lang ?? "es";
 if (!isLocale(langParam)) throw new Error(`Unsupported locale: ${langParam}`);
 const lang: Locale = langParam;
+const isEs = lang === "es";
 const content = SITE_BY_LANG[lang];
 const { post } = Astro.props;
+const otherPosts = BLOG_POSTS.filter((item) => item.slug !== post.slug);
 ---
 
-<Layout lang={lang} content={content} currentPath={Astro.url.pathname} pageTitle={post.content[lang].title} pageDescription={post.content[lang].excerpt} article>
+<Layout
+  lang={lang}
+  content={content}
+  currentPath={Astro.url.pathname}
+  pageTitle={post.content[lang].title}
+  pageDescription={post.content[lang].excerpt}
+  article
+  parentLink={{ label: isEs ? "Volver al blog" : "Back to blog", href: `/${lang}/blog` }}
+>
   <article class="mx-auto max-w-3xl px-5 pb-18 pt-8 sm:px-6 sm:pb-24 sm:pt-10">
-    <a href={`/${lang}/blog`} class="signal-hover inline-flex rounded-md border-b border-cyan-400/40 px-2 pb-1 font-mono text-xs text-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">← {lang === "es" ? "Volver al blog" : "Back to blog"}</a>
-    <p class="mt-16 font-mono text-xs uppercase tracking-[0.18em] text-emerald-300">{post.category[lang]}</p>
+    <p class="font-mono text-xs uppercase tracking-[0.18em] text-emerald-300">{post.category[lang]}</p>
     <h1 class="mt-4 text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl">{post.content[lang].title}</h1>
     <p class="mt-6 text-lg leading-8 text-slate-300">{post.content[lang].excerpt}</p>
     <div class="mt-12 space-y-7 border-t border-white/12 pt-10">
       {post.content[lang].paragraphs.map((paragraph) => <p class="text-base leading-8 text-slate-200">{paragraph}</p>)}
+    </div>
+
+    {otherPosts.length > 0 && (
+      <section class="mt-14 border-t border-white/10 pt-10" aria-labelledby="more-posts-heading">
+        <h2 id="more-posts-heading" class="font-mono text-xs uppercase tracking-[0.18em] text-slate-400">
+          {isEs ? "Otra nota" : "More notes"}
+        </h2>
+        <div class="mt-4 grid gap-4">
+          {otherPosts.map((other) => (
+            <a
+              href={`/${lang}/blog/${other.slug}`}
+              class="blog-card signal-hover flex flex-col gap-2 rounded-xl border border-white/12 bg-slate-900/35 px-6 py-5 sm:flex-row sm:items-center sm:justify-between focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+            >
+              <div class="min-w-0">
+                <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-emerald-300">{other.category[lang]}</p>
+                <h3 class="mt-1.5 text-lg font-semibold text-white">{other.content[lang].title}</h3>
+                <p class="mt-1 text-sm leading-6 text-slate-300">{other.content[lang].excerpt}</p>
+              </div>
+              <span class="mt-2 inline-flex shrink-0 items-center gap-1.5 font-mono text-xs text-cyan-200 sm:mt-0">
+                <span>{isEs ? "Leer nota" : "Read note"}</span>
+                <Icon name="arrow-right" class="h-3.5 w-3.5 shrink-0" />
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-7">
+      <p class="text-sm text-slate-400">
+        {isEs ? "¿Te apetece comentar este tema o intercambiar ideas?" : "Want to discuss this topic or exchange notes?"}
+      </p>
+      <a
+        href={`/${lang}#contact`}
+        class="signal-hover inline-flex min-h-11 items-center gap-2 rounded-lg border border-cyan-300/35 bg-cyan-300/10 px-4 py-2 text-sm font-medium text-cyan-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+      >
+        <Icon name="mail" class="h-4 w-4 shrink-0 text-cyan-300" />
+        <span>{content.nav.contact}</span>
+        <Icon name="arrow-right" class="h-3.5 w-3.5 shrink-0" />
+      </a>
     </div>
   </article>
 </Layout>

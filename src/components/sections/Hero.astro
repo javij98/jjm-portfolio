@@ -1,5 +1,6 @@
 ---
 import type { Locale, SiteContent } from "../../i18n/content";
+import Icon from "../Icon.astro";
 import SignalTopology from "./SignalTopology.astro";
 
 interface Props {
@@ -33,15 +34,19 @@ const { lang, profile, hero } = Astro.props;
             {hero.focusAreas.map((area) => <li class="border-b border-cyan-400/40 pb-1 font-mono text-xs text-cyan-100">{area}</li>)}
           </ul>
         </div>
-        <div class="mt-5 flex flex-wrap gap-3 sm:mt-9">
-          <a href={`/${lang}/cv#projects`} class="signal-hover inline-flex min-h-11 items-center justify-center rounded-lg border border-emerald-300 bg-emerald-400 px-5 py-2.5 text-sm font-semibold text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300">
-            {hero.projectsCta}<span aria-hidden="true" class="ml-2">↗</span>
+        <div class="mt-5 flex flex-wrap gap-1.5 sm:mt-9 sm:gap-3">
+          <a href={`/${lang}/cv#projects`} class="signal-hover inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-emerald-300 bg-emerald-400 px-2.5 py-2.5 text-[13px] font-semibold text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300 sm:px-5 sm:text-sm">
+            <Icon name="folder" class="hidden h-4 w-4 shrink-0 min-[460px]:block" strokeWidth={2} />
+            <span>{hero.projectsCta}</span>
+            <Icon name="arrow-right" class="hidden h-4 w-4 shrink-0 sm:block" strokeWidth={2} />
           </a>
-          <a href={`/${lang}/cv`} class="signal-hover inline-flex min-h-11 items-center justify-center rounded-lg border border-cyan-300/50 bg-cyan-300/10 px-5 py-2.5 text-sm font-semibold text-cyan-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
-            {lang === "es" ? "Ver CV" : "View CV"}
+          <a href={`/${lang}/cv`} class="signal-hover inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-cyan-300/50 bg-cyan-300/10 px-2.5 py-2.5 text-[13px] font-semibold text-cyan-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 sm:px-5 sm:text-sm">
+            <Icon name="file-text" class="hidden h-4 w-4 shrink-0 text-cyan-300 min-[460px]:block" />
+            <span>{lang === "es" ? "Ver CV" : "View CV"}</span>
           </a>
-          <a href="#contact" class="signal-hover inline-flex min-h-11 items-center justify-center rounded-lg border border-white/20 px-5 py-2.5 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
-            {hero.contactCta}
+          <a href="#contact" class="signal-hover inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-white/20 px-2.5 py-2.5 text-[13px] font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 sm:px-5 sm:text-sm">
+            <Icon name="mail" class="hidden h-4 w-4 shrink-0 text-emerald-300 min-[460px]:block" />
+            <span>{hero.contactCta}</span>
           </a>
         </div>
       </div>

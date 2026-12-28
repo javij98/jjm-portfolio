@@ -1,5 +1,6 @@
 ---
 import type { Locale } from "../../i18n/content";
+import Icon from "../Icon.astro";
 import { BLOG_POSTS } from "../../data/blog";
 import SectionHeading from "./SectionHeading.astro";
 
@@ -25,9 +26,18 @@ const PostHeading = full ? "h2" : "h3";
         </div>
         <PostHeading class="mt-7 max-w-lg text-2xl font-semibold tracking-tight text-white">{post.content[lang].title}</PostHeading>
         <p class="mt-3 max-w-lg text-sm leading-7 text-slate-300">{post.content[lang].excerpt}</p>
-        <span class="mt-auto pt-6 font-mono text-xs text-cyan-200">{isEs ? "Leer nota" : "Read note"} <span aria-hidden="true">↗</span></span>
+        <span class="mt-auto inline-flex items-center gap-1.5 pt-6 font-mono text-xs text-cyan-200">
+          <span>{isEs ? "Leer nota" : "Read note"}</span>
+          <Icon name="arrow-right" class="h-3.5 w-3.5 shrink-0" />
+        </span>
       </a>
     ))}
   </div>
-  {!full && <a href={`/${lang}/blog`} class="signal-hover mt-8 inline-flex min-h-11 items-center rounded-lg border border-cyan-300/40 px-5 py-2.5 text-sm font-semibold text-cyan-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">{isEs ? "Ver todo el blog" : "View all posts"}<span aria-hidden="true" class="ml-3">↗</span></a>}
+  {!full && (
+    <a href={`/${lang}/blog`} class="signal-hover mt-8 inline-flex min-h-11 items-center gap-2 rounded-lg border border-cyan-300/40 px-5 py-2.5 text-sm font-semibold text-cyan-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
+      <Icon name="book" class="h-4 w-4 shrink-0 text-cyan-300" />
+      <span>{isEs ? "Ver todo el blog" : "View all posts"}</span>
+      <Icon name="arrow-right" class="h-4 w-4 shrink-0" />
+    </a>
+  )}
 </div>
